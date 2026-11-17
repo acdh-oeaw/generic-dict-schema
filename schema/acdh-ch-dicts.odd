@@ -546,7 +546,7 @@
 <egXML xmlns="http://www.tei-c.org/ns/Examples" valid="true" xml:space="preserve">…
 
 <fs type="change">
-   <f name="who">​<symbol value="stephanP"/></f>
+   <f name="who">​<string>Stephan Procházka</string></f>
    <f name="when"><symbol value="2014-09-17"/>​ </f>​   
    <f name="status">​<symbol value="released"/>​ </f>​ 
 </fs>
@@ -2921,7 +2921,7 @@
                <!-- end of ambiguity-fixing adjustments -->
 
                <!-- Additionally needed elements -->
-               <moduleRef key="iso-fs" include="fs f symbol"
+               <moduleRef key="iso-fs" include="fs f symbol string"
                   source="https://www.tei-c.org/release/xml/tei/odd/p5subset.xml"/>
            
                <elementSpec ident="measure"
@@ -2960,12 +2960,17 @@
 
                <classRef key="model.featureVal"
                   source="https://www.tei-c.org/release/xml/tei/odd/p5subset.xml"/>
+               <elementSpec ident="string" mode="change">
+                  <classes mode="change">
+                     <memberOf key="model.featureVal"/>
+                  </classes>
+               </elementSpec>
                <elementSpec ident="symbol" mode="change">
                   <classes mode="change">
                      <memberOf key="model.featureVal"/>
                   </classes>
                </elementSpec>
-
+               
                <classRef key="att.measurement"
                   source="https://www.tei-c.org/release/xml/tei/odd/p5subset.xml"/>
 
