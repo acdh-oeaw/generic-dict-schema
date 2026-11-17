@@ -5,7 +5,11 @@
          xmlns:xlink="http://www.w3.org/1999/xlink"
          datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes"
          ns="http://www.tei-c.org/ns/1.0"><!--
+<<<<<<< HEAD
 Schema generated from ODD source 2026-11-17T07:18:10Z. . 
+=======
+Schema generated from ODD source 2026-11-13T10:18:54Z. . 
+>>>>>>> 522e57e71a000371eb52fbac5bb2aae8e416cd9e
 TEI Edition:  
 TEI Edition Location: https://www.tei-c.org/Vault/P5// 
   

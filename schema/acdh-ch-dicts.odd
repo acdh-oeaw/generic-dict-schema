@@ -2970,7 +2970,16 @@
                      <memberOf key="model.featureVal"/>
                   </classes>
                </elementSpec>
+<<<<<<< HEAD
                
+=======
+               <elementSpec ident="string" mode="change">
+                  <classes mode="change">
+                     <memberOf key="model.featureVal"/>
+                  </classes>
+               </elementSpec>
+
+>>>>>>> 522e57e71a000371eb52fbac5bb2aae8e416cd9e
                <classRef key="att.measurement"
                   source="https://www.tei-c.org/release/xml/tei/odd/p5subset.xml"/>
 
