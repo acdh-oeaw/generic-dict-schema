@@ -133,7 +133,10 @@
                
             </table>
             
-            <p>This ODD document outlines extensions to the canonical TEI Lex‑0 ODD and establishes project‑specific encoding practices.</p>
+            <p><note style="display: none;">checked</note>This ODD document outlines extensions to the canonical TEI Lex‑0 ODD and establishes project‑specific encoding practices.</p>
+            
+            <p><note style="display: none;">checked</note>The source file for this ODD is available on 
+               <ref target="https://github.com/acdh-oeaw/generic-dict-schema/">GitHub</ref>. An HTML version is regularly updated and made available <ref target="https://acdh-oeaw.github.io/generic-dict-schema/">here</ref>.</p>
          </argument>
       </front>
 
@@ -142,9 +145,10 @@
          <div>
             <head>Macrostructure</head>
             <p>The dictionaries covered by this schema are encoded according to the <ref target="https://tei-c.org/guidelines/p5/">Guidelines of
-               the Text Encoding Initiative (P5)</ref>. They are conceptualised as a specific type of text
-               and are therefore encoded with <gi>text</gi> elements. Each dictionary starts with a
-                  <gi>teiHeader</gi> element which contains the metadata of the dictionary.</p>
+               the Text Encoding Initiative (P5)</ref>. Conceptualised as a specific type of text,
+               their content is encoded within <gi>text</gi> elements. Each dictionary begins with a
+                  <gi>teiHeader</gi> element containing the metadata of the dictionary.</p>
+            
             <p>Lexicographic data is placed in typed <gi>div</gi> elements. Thus, our TEI
                dictionaries basically look like this:</p>
 <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:space="preserve" source="#abcdict">
@@ -409,13 +413,68 @@
                <row corresp="VDBA">
                   <cell role="dictName" style="padding-left: 5px; padding-right: 5px; border: 1px solid black">VDBA (BaDict)</cell>
                   <cell role="keyBoardCharacters" style="padding-left: 5px; padding-right: 5px; border: 1px solid black">
-                     
+                     <list>
+                        <item style="display: inline; margin-right:5px">ā</item>
+                        <item style="display: inline; margin-right:5px">ǟ</item>
+                        <item style="display: inline; margin-right:5px">č</item>
+                        <item style="display: inline; margin-right:5px">ð</item>
+                        <item style="display: inline; margin-right:5px">ē</item>
+                        <item style="display: inline; margin-right:5px">ǝ</item>
+                        <item style="display: inline; margin-right:5px">ə</item>
+                        <item style="display: inline; margin-right:5px">ġ</item>
+                        <item style="display: inline; margin-right:5px">ǧ</item>
+                        <item style="display: inline; margin-right:5px">ī</item>
+                        <item style="display: inline; margin-right:5px">ō</item>
+                        <item style="display: inline; margin-right:5px">ȫ</item>
+                        <item style="display: inline; margin-right:5px">š</item>
+                        <item style="display: inline; margin-right:5px">ū</item>
+                        <item style="display: inline; margin-right:5px">ǖ</item>
+                        <item style="display: inline; margin-right:5px">ž</item>
+                        <item style="display: inline; margin-right:5px">ʔ</item>
+                        <item style="display: inline; margin-right:5px">ʕ</item>                       
+                     </list>
                   </cell>
                </row>
                <row corresp="TUDA">
                   <cell role="dictName" style="padding-left: 5px; padding-right: 5px; border: 1px solid black">TUDA (TuDict)</cell>
                   <cell role="keyBoardCharacters" style="padding-left: 5px; padding-right: 5px; border: 1px solid black">
-                     
+                     <list type="keyboardCharacters">
+                        <item style="display: inline; margin-right:5px">ā</item>
+                        <item style="display: inline; margin-right:5px">ä</item>
+                        <item style="display: inline; margin-right:5px">ǟ</item>
+                        <item style="display: inline; margin-right:5px">ḅ</item>
+                        <item style="display: inline; margin-right:5px">č</item>
+                        <item style="display: inline; margin-right:5px">ḍ</item>
+                        <item style="display: inline; margin-right:5px">ḏ</item>
+                        <item style="display: inline; margin-right:5px">è</item>
+                        <item style="display: inline; margin-right:5px">é</item>
+                        <item style="display: inline; margin-right:5px">ē</item>
+                        <item style="display: inline; margin-right:5px">ᵊ</item>
+                        <item style="display: inline; margin-right:5px">ġ</item>
+                        <item style="display: inline; margin-right:5px">ǧ</item>
+                        <item style="display: inline; margin-right:5px">ḥ</item>
+                        <item style="display: inline; margin-right:5px">ḷ</item>
+                        <item style="display: inline; margin-right:5px">ṃ</item>
+                        <item style="display: inline; margin-right:5px">ṇ</item>
+                        <item style="display: inline; margin-right:5px">ṛ</item>
+                        <item style="display: inline; margin-right:5px">õ</item>
+                        <item style="display: inline; margin-right:5px">ȫ</item>
+                        <item style="display: inline; margin-right:5px">ȭ</item>
+                        <item style="display: inline; margin-right:5px">ī</item>
+                        <item style="display: inline; margin-right:5px">ō</item>
+                        <item style="display: inline; margin-right:5px">ṣ</item>
+                        <item style="display: inline; margin-right:5px">š</item>
+                        <item style="display: inline; margin-right:5px">ṭ</item>
+                        <item style="display: inline; margin-right:5px">ṯ</item>
+                        <item style="display: inline; margin-right:5px">ū</item>
+                        <item style="display: inline; margin-right:5px">ü</item>
+                        <item style="display: inline; margin-right:5px">ǖ</item>
+                        <item style="display: inline; margin-right:5px">ᵘ</item>
+                        <item style="display: inline; margin-right:5px">ẓ</item>
+                        <item style="display: inline; margin-right:5px">ž</item>
+                        <item style="display: inline; margin-right:5px">ʔ</item>
+                        <item style="display: inline; margin-right:5px">ʕ</item>
+                     </list>                     
                   </cell>
                </row>
             </table>
@@ -462,8 +521,10 @@
 </egXML>
             <p rendition="#exampleSource">(Source: The VICAV Dictionary of Egyptian Arabic)</p>
             
-            <p>Encoding alternatives considered were p/table and the TEI/P5 element charDecl. The element table does not exist anywhere else in Lex-0 and charDecl   
-               was discarded as its defintion restricts it to "non-standard characters, glyphs, or ligatures that are missing from the standard Unicode character set".</p>
+            <p>Encoding alternatives considered were <gi>p</gi>/<gi>table</gi> and the TEI/P5 <gi>charDecl</gi> element. 
+               The element <gi>table</gi> is not used elsewhere in TEI Lex-0 and <gi>charDecl</gi>   
+               was discarded as its defintion restricts it to "non-standard characters, glyphs, or 
+               ligatures that are missing from the standard Unicode character set".</p>
          </div>
          
          <div>
