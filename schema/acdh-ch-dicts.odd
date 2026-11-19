@@ -104,21 +104,6 @@
                   <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">Lex-0</cell>
                </row>
                <row>
-                  <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">The Concise isiZulu-English Internet Dictionary</cell>
-                  <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">CIEID</cell>
-                  <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">isiZuluDict</cell>
-                  <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">Lex-0</cell>
-               </row>
-               <row>
-                  <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">Small Dictionary of Contemporary Persian</cell>
-                  <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">FEID</cell>
-                  <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">FarsiDict</cell>
-                  <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">Lex-0</cell>
-               </row>
-               <row>
-                  <cell cols="4" style="border:rgb(67, 95, 206);background-color:rgb(67, 95, 206);"> </cell>
-               </row>
-               <row>
                   <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">The TUNICO Dictionary</cell>
                   <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">TUDA</cell>
                   <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">TuDict</cell>
@@ -131,6 +116,22 @@
                   <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">Lex-0</cell>
                </row>
                
+               <row>
+                  <cell cols="4" style="border:rgb(67, 95, 206);background-color:rgb(67, 95, 206);"> </cell>
+               </row>
+
+               <row>
+                  <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">Small Dictionary of Contemporary Persian</cell>
+                  <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">FEID</cell>
+                  <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">FarsiDict</cell>
+                  <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">Lex-0</cell>
+               </row>
+               <row>
+                  <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">The Concise isiZulu-English Internet Dictionary</cell>
+                  <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">CIEID</cell>
+                  <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">isiZuluDict</cell>
+                  <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">Lex-0</cell>
+               </row>
             </table>
             
             <p><note style="display: none;">checked</note>This ODD document outlines extensions to the canonical TEI Lex‑0 ODD and establishes project‑specific encoding practices.</p>
