@@ -60,13 +60,17 @@
       <front>
          <argument>
             
-            <p>This TEI customization is a catch-all schema for several dictionaries encoded at the ACDH-ÖAW. 
-               It serves two purposes: (1) it establishes a compatibility layer between legacy dictionaries 
-               (especially VICAV) and TEI Lex-0—the schema on which it is based—by clearly mapping the used elements; 
-               (2) it provides a baseline ODD that specific dictionaries can source and extend with their own 
-               rules for finer-grained validation.</p>
+            <p><note style="display: none;">checked</note>This TEI customization is a general-purpose schema for multiple dictionaries encoded at the ACDH-ÖAW. 
+               It serves two main purposes: (1) it establishes a compatibility layer between legacy dictionaries 
+               (particularly VICAV) and its base schema TEI Lex-0, by explicitly mapping the elements in use; 
+               and (2) it provides a baseline ODD that specific dictionary projects can source and extend for 
+               finer-grained validation.</p>
 
-            <p>To date, seven out of the eight relevant dictionaries have been successfully converted to TEI Lex-0.</p> 
+            <p><note style="display: none;">checked</note>Eight dictionaries have been successfully converted to TEI Lex-0 so far, six of which belong to 
+                VICAV's narrower thematic scope of spoken Arabic varieties. The Persian and isiZulu dictionaries
+                have been produced using the exact same infrastructure. They are included in this document because
+                the help exemplify linguistic peculiarities not present in the other dictionaries.
+            </p> 
             <table rendition="#tbTable">
                <row>
                   <cell style="background:rgb(67, 95, 206); color:white;">Dictionary</cell>
@@ -112,6 +116,9 @@
                   <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">Lex-0</cell>
                </row>
                <row>
+                  <cell cols="4" style="border:rgb(67, 95, 206);background-color:rgb(67, 95, 206);"> </cell>
+               </row>
+               <row>
                   <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">The TUNICO Dictionary</cell>
                   <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">TUDA</cell>
                   <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">TuDict</cell>
@@ -126,7 +133,7 @@
                
             </table>
             
-            <p>This ODD document outlines deviations from the canonical TEI Lex‑0 ODD and establishes project‑specific practices.</p>
+            <p>This ODD document outlines extensions to the canonical TEI Lex‑0 ODD and establishes project‑specific encoding practices.</p>
          </argument>
       </front>
 
@@ -1790,7 +1797,7 @@
                               
                
                <div>
-                  <head xml:id="arVerbForms">Verb forms Arabic)</head>
+                  <head xml:id="arVerbForms">Verb forms (Arabic)</head>
                   <p>All entries of verbs are furnished with at least one verb form, the 3rd person, singular imperfective 
                      which is encoded in the following manner.</p>
                   
@@ -2970,16 +2977,6 @@
                      <memberOf key="model.featureVal"/>
                   </classes>
                </elementSpec>
-<<<<<<< HEAD
-               
-=======
-               <elementSpec ident="string" mode="change">
-                  <classes mode="change">
-                     <memberOf key="model.featureVal"/>
-                  </classes>
-               </elementSpec>
-
->>>>>>> 522e57e71a000371eb52fbac5bb2aae8e416cd9e
                <classRef key="att.measurement"
                   source="https://www.tei-c.org/release/xml/tei/odd/p5subset.xml"/>
 
