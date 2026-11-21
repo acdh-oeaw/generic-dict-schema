@@ -1,4 +1,3 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <TEI xmlns="http://www.tei-c.org/ns/1.0" xmlns:s="http://purl.oclc.org/dsdl/schematron">
    <teiHeader>
       <fileDesc>
@@ -134,7 +133,8 @@
                </row>
             </table>
             
-            <p><note style="display: none;">checked</note>This ODD document outlines extensions to the canonical TEI Lex‑0 ODD and establishes project‑specific encoding practices.</p>
+            <p><note style="display: none;">checked</note>This ODD document outlines extensions to the canonical TEI Lex‑0 ODD, establishes project‑specific encoding practices
+               and provides examples to clarify usage for encoders.</p>
             
             <p><note style="display: none;">checked</note>The source file for this ODD is available on 
                <ref target="https://github.com/acdh-oeaw/generic-dict-schema/">GitHub</ref>. An HTML version is regularly updated and made available <ref target="https://acdh-oeaw.github.io/generic-dict-schema/">here</ref>.</p>
@@ -2245,6 +2245,16 @@
             <head>Senses</head>
             <p>Senses can have grammatical information (see chapter <tag>gramGrp</tag> in senses)
                and information specifying usage domains and or semantic categories.</p>
+            <p>The order of elements in senses is:
+               
+               <list>
+                  <item>xr[@type="synonymy"]</item>
+                  <item>gramGrp</item>
+                  <item>usg</item>
+                  <item>def</item>
+                  <item>cit[@type="translationEquivalent"]</item>
+               </list>
+            </p>
 
             <div>
                <head xml:id="domainLabels">Domain labels</head>
@@ -2323,7 +2333,7 @@
                
                <p>Over time, the value "toponym" in gram[@type="pos"] has been replaced by these labels. Note that the 
                ana attribute can have several values.</p>   
-               <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:space="preserve">…
+               <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:space="preserve" xml:id="properNoun_01">…
 
 <gramGrp>
    <gram type="pos">properNoun</gram>
@@ -2363,6 +2373,33 @@
    
 … 
 </egXML>
+            </div>
+            
+            <div>
+               <head>Definitions</head>
+               <p><note style="display: none;">checked</note>The <gi>def</gi> element provides a formal, monolingual explanation of a headword's meaning (<ref target="#properNoun_01">cf.</ref>).</p>
+               
+               <p><note style="display: none;">checked</note>In the isiZulu dictionary, this element is used to explain the meaning of ideophones. Multiple <gi>def</gi> elements may appear within a single <gi>sense</gi>.</p>
+               <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:space="preserve">…
+
+<form type="lemma">
+   <orth xml:lang="zu">bha</orth>
+</form>
+
+<gramGrp>
+   <gram type="pos">ideophone</gram>
+   <gram type="stem" xml:lang="zu">bha</gram>
+</gramGrp>
+
+<sense xml:id="CIEID.s_CIEID.bha_001_0">
+   <def xml:lang="en">of being clear</def>
+   <def xml:lang="en">of being bright</def>
+   <def xml:lang="en">of being open</def>
+   …
+</sense>
+… 
+</egXML>
+<p rendition="#exampleSource">(Source: The Concise isiZulu-English Internet Dictionary)</p>
             </div>
             
             <div>
@@ -2593,13 +2630,13 @@
                   the approach outlined in the previous chapter. A construction may comprise (1) a
                   ref[@type="oRef"] element, (2) one or more seg[@type="constrPart"] elements that
                   can be linked to concepts in the associated taxonomy, and (3) intervening plain
-                  text.</p>
+                  text. Because of (3), the gram elements need to have an @xml:lang attribute.</p>
 
                <p>Linking to the taxonomy is accomplished through <att>valueDatacat</att>
                   attributes.</p>
                <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:space="preserve">…
 
-<gram type="construction" xml:space="preserve">
+<gram type="construction" xml:lang="ar-Latn" xml:space="preserve">
    <ref type="oRef"/> ​<seg type="constrPart" valueDatcat="#pronSuffix"/>
 </gram>
                   
@@ -2609,7 +2646,7 @@
                   inside of <tag>ref[@type="oRef"]</tag>.</p>
                <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:space="preserve">…
 
-<gram type="construction" xml:space="preserve"><ref type="oRef">baʔā</ref>-li-<seg type="constrPart" 
+<gram type="construction" xml:lang="ar-Latn" xml:space="preserve"><ref type="oRef">baʔā</ref>-li-<seg type="constrPart" 
       valueDatcat="#pronSuffix"/> <seg type="constrPart" valueDatcat="#timeExpression"/></gram>
                   
 …</egXML>
@@ -2618,7 +2655,7 @@
                   select sprecific forms.</p>
                <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:space="preserve">…
 
-<gram type="construction" xml:space="preserve"><ref type="oRef" valueDatcat="#imperative"/>-<seg
+<gram type="construction" xml:lang="ar-Latn" xml:space="preserve"><ref type="oRef" valueDatcat="#imperative"/>-<seg
       type="constrPart" valueDatcat="#persSuffix"/> <seg type="constrPart" valueDatcat="#imperfectiveVerb"/></gram>
                   
 …</egXML>
@@ -3190,19 +3227,16 @@
                <elementSpec ident="gram" mode="change" module="dictionaries">
                   <constraintSpec ident="gram-constraints" scheme="schematron">
                      <constraint>
-                        <s:rule context="tei:gram">
-                           <s:assert test="parent::tei:gramGrp">gram must be a direct child of gramGrp</s:assert>
-                        </s:rule>
-                        <!--
-                        <s:rule context="tei:gram[@type = 'morphPattern']">
-                           <s:assert test="parent::tei:gramGrp/parent::tei:form[@type]">a
-                              gram type morphPattern must be a direct child of a gramGrp
-                              and a direct grandchild of a form with a type
-                              attribute</s:assert>
-                        </s:rule>
-                        -->
-                        <s:rule context="tei:gram[@type = 'pos']">
-                           <s:assert test=".=('adjective','adjectivePhrase','adverb','defArticle','collectiveNoun',
+
+                        <s:pattern>
+                           <s:rule context="tei:gram[tei:seg|tei:ref]">
+                              <s:assert test="exists(@xml:space)">a gram with seg's needs to have xml:space="preserve"</s:assert>
+                           </s:rule>
+                        </s:pattern>
+                        
+                        <s:pattern>
+                           <s:rule context="tei:gram[@type = 'pos']">
+                              <s:assert test=".=('absolutePronoun', adjective','adjectivePhrase','adverb','defArticle','collectiveNoun',
                               'conjunction','demonstrativeParticle','discourseParticle','elative',
                               'existential','fraction','genitiveParticle','indefArticle', 'indefinite', 'indefinitePronoun','interjection','interrogative',
                               'interrogativeAdverb','interrogativePronoun','negationParticle','nomenVicis','nominalLinker','noun','nounPhrase',
@@ -3210,22 +3244,37 @@
                               'personalPronoun','preposition','prepositionalPhrase', 'presentativeParticle', 'pronoun','pronounSuffix','properName',
                               'properNoun','pseudoVerb','quantifier','reflexivePronoun','relativeParticle','relativePronoun','responseParticle','unitNoun','verb','verbalNoun'
                               )">Value of @pos is not valid.</s:assert>
-                           <!--
-                              <s:assert test=".=('activeParticiple','adjective','adjectivePhrase','adverb','article','collectiveNoun','complementizerParticle',
-                              'conjunction','demonstrativeParticle','demonstrativePronounDistal','demonstrativePronounProximal','discourseParticle','elative',
-)">Value of @pos is not valid.</s:assert>
-                              
--->                              
-                        </s:rule>                                                
+                           </s:rule>
+                        </s:pattern>
                         
-                        <s:rule context="tei:gram[@type = 'degree']">
-                           <s:assert test="normalize-space(.) = 'elative'">'gram' elements with type 'degree' can only have the value 'elative'</s:assert>
-                        </s:rule>
-                        <s:rule context="tei:gram[@type='construction']">
-                           <s:assert test="exists(@xml:space)">Constructions need to have xml:space="preserve"</s:assert>
-                        </s:rule>
-                        <s:rule context="tei:gram[@type='construction']">                           
-                           <s:assert test="exists(@xml:lang)">Constructions need to have xml:lang</s:assert>
+                        <s:pattern>
+                           <s:rule context="tei:gram[@type = 'msd']">
+                              <s:assert test=".=('adverbial','associative','conjunctive','copulative','instrumental','locative','vocative'
+                                 )">Value of @pos is not valid.</s:assert>
+                           </s:rule>
+                        </s:pattern>
+                        
+                        <s:pattern>
+                           <s:rule context="tei:gram[@type = 'degree']">
+                              <s:assert test="normalize-space(.) = 'elative'">'gram' elements with type 'degree' can only have the value 'elative'</s:assert>
+                           </s:rule>
+                        </s:pattern>
+                        
+                        <s:pattern>
+                           <s:rule context="tei:gram[@type='construction']">
+                              <s:assert test="exists(@xml:space)">Constructions need to have @xml:space="preserve"</s:assert>
+                              <s:assert test="exists(@xml:lang)">Constructions need to have @xml:lang</s:assert>
+                           </s:rule>
+                        </s:pattern>
+                        
+                        <s:pattern>
+                           <s:rule context="tei:gram[@type='construction']">                           
+                              <s:assert test="exists(@xml:lang)">Constructions need to have xml:lang</s:assert>
+                           </s:rule>
+                        </s:pattern>
+                        
+                        <s:rule context="tei:gram">
+                           <s:assert test="parent::tei:gramGrp">gram must be a direct child of gramGrp</s:assert>
                         </s:rule>
                      </constraint>
                   </constraintSpec>    
