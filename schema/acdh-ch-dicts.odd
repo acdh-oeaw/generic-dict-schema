@@ -1963,12 +1963,14 @@
                -->
                
                <div>
-                  <head xml:id="pragmatics">pragmatics</head>
-                  <p>This @type value is used in usg elements.</p>
+                  <head xml:id="pragmatics"><gi>gram</gi> vs. <gi>usg</gi></head>
+                  <p>While <gi>gram</gi> is used for standardized grammatical categories and morphosyntactic features 
+                     (such as part of speech, gender, number, tense, or syntactic subcategorization frames, <gi>usg</gi> with @type="hint" is 
+                     meant for prose-like communicative, pragmatic or contextual explanations.</p>
                   <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:space="preserve">…
    
 <sense xml:id="VDEA.s_abla_001_0">
-   <usg type="pragmatics" xml:lang="en">used to respectfully address an older woman, such as e.g. teachers etc.</usg>
+   <gramGrp><usg type="hint" xml:lang="en">used to respectfully address an older woman, such as e.g. teachers etc.</usg></gramGrp>
    
    <cit type="translationEquivalent">
       <form><orth xml:lang="en">Miss</orth></form>
@@ -3120,6 +3122,26 @@
                </elementSpec>
                -->
                
+               <elementSpec ident="def" mode="change">
+                  <constraintSpec ident="def-requires-xml-lang" scheme="schematron">
+                     <constraint>
+                        <s:rule context="tei:def">
+                           <s:assert test="@xml:lang">The &lt;def&gt; element must have an @xml:lang attribute. </s:assert>
+                        </s:rule>
+                     </constraint>
+                  </constraintSpec>
+               </elementSpec>
+               
+               <elementSpec ident="desc" mode="add" source="tei:4.8.0">
+                  <desc>Contains an individual character.</desc>
+                  <classes>
+                     <memberOf key="att.global"/>
+                  </classes>
+                  <content>
+                     <textNode/>
+                  </content>
+               </elementSpec>
+
                <elementSpec ident="item" mode="change" source="core">
                   <classes>
                      <memberOf key="att.global"/>
@@ -3132,17 +3154,7 @@
                      </alternate>
                   </content>
                </elementSpec>
-
-               <elementSpec ident="desc" mode="add" source="tei:4.8.0">
-                  <desc>Contains an individual character.</desc>
-                  <classes>
-                     <memberOf key="att.global"/>
-                  </classes>
-                  <content>
-                     <textNode/>
-                  </content>
-               </elementSpec>
-
+               
                <elementSpec ident="ptr" mode="change" module="core">
                   <constraintSpec ident="example-target" scheme="schematron">
                      <desc>rules that govern ptr elements</desc>
@@ -3236,7 +3248,7 @@
                         
                         <s:pattern>
                            <s:rule context="tei:gram[@type = 'pos']">
-                              <s:assert test=".=('absolutePronoun', adjective','adjectivePhrase','adverb','defArticle','collectiveNoun',
+                              <s:assert test=".=('absolutePronoun', 'adjective','adjectivePhrase','adverb','defArticle','collectiveNoun',
                               'conjunction','demonstrativeParticle','discourseParticle','elative',
                               'existential','fraction','genitiveParticle','indefArticle', 'indefinite', 'indefinitePronoun','interjection','interrogative',
                               'interrogativeAdverb','interrogativePronoun','negationParticle','nomenVicis','nominalLinker','noun','nounPhrase',
@@ -3461,6 +3473,16 @@
                         <macroRef key="macro.lexicalParaContent"/>
                      </alternate>
                   </content>
+                  
+                  <constraintSpec ident="usg-hint" scheme="schematron">
+                     <constraint>
+                       <s:rule context="tei:usg[@type = 'hint']">
+                          <s:assert test="parent::tei:gramGrp">usg[@type="hint"] must be inside of gramGrp</s:assert>
+                          <s:assert test="@xml:lang">usg[@type="hint"] must have @xml:lang</s:assert>
+                       </s:rule>
+                     </constraint>
+                  </constraintSpec>
+
                   <constraintSpec ident="name-in-usg" scheme="schematron">
                      <desc>assert that only usg type geographic contain a name element</desc>
                      <constraint>
