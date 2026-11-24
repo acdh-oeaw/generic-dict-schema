@@ -59,13 +59,17 @@
       <front>
          <argument>
             
-            <p>This TEI customization is a catch-all schema for several dictionaries encoded at the ACDH-ÖAW. 
-               It serves two purposes: (1) it establishes a compatibility layer between legacy dictionaries 
-               (especially VICAV) and TEI Lex-0—the schema on which it is based—by clearly mapping the used elements; 
-               (2) it provides a baseline ODD that specific dictionaries can source and extend with their own 
-               rules for finer-grained validation.</p>
+            <p><note style="display: none;">checked</note>This TEI customization is a general-purpose schema for multiple dictionaries encoded at the ACDH-ÖAW. 
+               It serves two main purposes: (1) it establishes a compatibility layer between legacy dictionaries 
+               (particularly VICAV) and its base schema TEI Lex-0, by explicitly mapping the elements in use; 
+               and (2) it provides a baseline ODD that specific dictionary projects can source and extend for 
+               finer-grained validation.</p>
 
-            <p>To date, seven out of the eight relevant dictionaries have been successfully converted to TEI Lex-0.</p> 
+            <p><note style="display: none;">checked</note>Eight dictionaries have been successfully converted to TEI Lex-0 so far, six of which belong to 
+                VICAV's narrower thematic scope of spoken Arabic varieties. The Persian and isiZulu dictionaries
+                have been produced using the exact same infrastructure. They are included in this document because
+                the help exemplify linguistic peculiarities not present in the other dictionaries.
+            </p> 
             <table rendition="#tbTable">
                <row>
                   <cell style="background:rgb(67, 95, 206); color:white;">Dictionary</cell>
@@ -99,18 +103,6 @@
                   <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">Lex-0</cell>
                </row>
                <row>
-                  <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">The Concise isiZulu-English Internet Dictionary</cell>
-                  <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">CIEID</cell>
-                  <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">isiZuluDict</cell>
-                  <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">Lex-0</cell>
-               </row>
-               <row>
-                  <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">Small Dictionary of Contemporary Persian</cell>
-                  <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">FEID</cell>
-                  <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">FarsiDict</cell>
-                  <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">Lex-0</cell>
-               </row>
-               <row>
                   <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">The TUNICO Dictionary</cell>
                   <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">TUDA</cell>
                   <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">TuDict</cell>
@@ -123,9 +115,29 @@
                   <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">Lex-0</cell>
                </row>
                
+               <row>
+                  <cell cols="4" style="border:rgb(67, 95, 206);background-color:rgb(67, 95, 206);"> </cell>
+               </row>
+
+               <row>
+                  <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">Small Dictionary of Contemporary Persian</cell>
+                  <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">FEID</cell>
+                  <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">FarsiDict</cell>
+                  <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">Lex-0</cell>
+               </row>
+               <row>
+                  <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">The Concise isiZulu-English Internet Dictionary</cell>
+                  <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">CIEID</cell>
+                  <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">isiZuluDict</cell>
+                  <cell style="padding-left: 5px; padding-right: 5px; border: 1px solid black">Lex-0</cell>
+               </row>
             </table>
             
-            <p>This ODD document outlines deviations from the canonical TEI Lex‑0 ODD and establishes project‑specific practices.</p>
+            <p><note style="display: none;">checked</note>This ODD document outlines extensions to the canonical TEI Lex‑0 ODD, establishes project‑specific encoding practices
+               and provides examples to clarify usage for encoders.</p>
+            
+            <p><note style="display: none;">checked</note>The source file for this ODD is available on 
+               <ref target="https://github.com/acdh-oeaw/generic-dict-schema/">GitHub</ref>. An HTML version is regularly updated and made available <ref target="https://acdh-oeaw.github.io/generic-dict-schema/">here</ref>.</p>
          </argument>
       </front>
 
@@ -134,9 +146,10 @@
          <div>
             <head>Macrostructure</head>
             <p>The dictionaries covered by this schema are encoded according to the <ref target="https://tei-c.org/guidelines/p5/">Guidelines of
-               the Text Encoding Initiative (P5)</ref>. They are conceptualised as a specific type of text
-               and are therefore encoded with <gi>text</gi> elements. Each dictionary starts with a
-                  <gi>teiHeader</gi> element which contains the metadata of the dictionary.</p>
+               the Text Encoding Initiative (P5)</ref>. Conceptualised as a specific type of text,
+               their content is encoded within <gi>text</gi> elements. Each dictionary begins with a
+                  <gi>teiHeader</gi> element containing the metadata of the dictionary.</p>
+            
             <p>Lexicographic data is placed in typed <gi>div</gi> elements. Thus, our TEI
                dictionaries basically look like this:</p>
 <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:space="preserve" source="#abcdict">
@@ -401,13 +414,68 @@
                <row corresp="VDBA">
                   <cell role="dictName" style="padding-left: 5px; padding-right: 5px; border: 1px solid black">VDBA (BaDict)</cell>
                   <cell role="keyBoardCharacters" style="padding-left: 5px; padding-right: 5px; border: 1px solid black">
-                     
+                     <list>
+                        <item style="display: inline; margin-right:5px">ā</item>
+                        <item style="display: inline; margin-right:5px">ǟ</item>
+                        <item style="display: inline; margin-right:5px">č</item>
+                        <item style="display: inline; margin-right:5px">ð</item>
+                        <item style="display: inline; margin-right:5px">ē</item>
+                        <item style="display: inline; margin-right:5px">ǝ</item>
+                        <item style="display: inline; margin-right:5px">ə</item>
+                        <item style="display: inline; margin-right:5px">ġ</item>
+                        <item style="display: inline; margin-right:5px">ǧ</item>
+                        <item style="display: inline; margin-right:5px">ī</item>
+                        <item style="display: inline; margin-right:5px">ō</item>
+                        <item style="display: inline; margin-right:5px">ȫ</item>
+                        <item style="display: inline; margin-right:5px">š</item>
+                        <item style="display: inline; margin-right:5px">ū</item>
+                        <item style="display: inline; margin-right:5px">ǖ</item>
+                        <item style="display: inline; margin-right:5px">ž</item>
+                        <item style="display: inline; margin-right:5px">ʔ</item>
+                        <item style="display: inline; margin-right:5px">ʕ</item>                       
+                     </list>
                   </cell>
                </row>
                <row corresp="TUDA">
                   <cell role="dictName" style="padding-left: 5px; padding-right: 5px; border: 1px solid black">TUDA (TuDict)</cell>
                   <cell role="keyBoardCharacters" style="padding-left: 5px; padding-right: 5px; border: 1px solid black">
-                     
+                     <list type="keyboardCharacters">
+                        <item style="display: inline; margin-right:5px">ā</item>
+                        <item style="display: inline; margin-right:5px">ä</item>
+                        <item style="display: inline; margin-right:5px">ǟ</item>
+                        <item style="display: inline; margin-right:5px">ḅ</item>
+                        <item style="display: inline; margin-right:5px">č</item>
+                        <item style="display: inline; margin-right:5px">ḍ</item>
+                        <item style="display: inline; margin-right:5px">ḏ</item>
+                        <item style="display: inline; margin-right:5px">è</item>
+                        <item style="display: inline; margin-right:5px">é</item>
+                        <item style="display: inline; margin-right:5px">ē</item>
+                        <item style="display: inline; margin-right:5px">ᵊ</item>
+                        <item style="display: inline; margin-right:5px">ġ</item>
+                        <item style="display: inline; margin-right:5px">ǧ</item>
+                        <item style="display: inline; margin-right:5px">ḥ</item>
+                        <item style="display: inline; margin-right:5px">ḷ</item>
+                        <item style="display: inline; margin-right:5px">ṃ</item>
+                        <item style="display: inline; margin-right:5px">ṇ</item>
+                        <item style="display: inline; margin-right:5px">ṛ</item>
+                        <item style="display: inline; margin-right:5px">õ</item>
+                        <item style="display: inline; margin-right:5px">ȫ</item>
+                        <item style="display: inline; margin-right:5px">ȭ</item>
+                        <item style="display: inline; margin-right:5px">ī</item>
+                        <item style="display: inline; margin-right:5px">ō</item>
+                        <item style="display: inline; margin-right:5px">ṣ</item>
+                        <item style="display: inline; margin-right:5px">š</item>
+                        <item style="display: inline; margin-right:5px">ṭ</item>
+                        <item style="display: inline; margin-right:5px">ṯ</item>
+                        <item style="display: inline; margin-right:5px">ū</item>
+                        <item style="display: inline; margin-right:5px">ü</item>
+                        <item style="display: inline; margin-right:5px">ǖ</item>
+                        <item style="display: inline; margin-right:5px">ᵘ</item>
+                        <item style="display: inline; margin-right:5px">ẓ</item>
+                        <item style="display: inline; margin-right:5px">ž</item>
+                        <item style="display: inline; margin-right:5px">ʔ</item>
+                        <item style="display: inline; margin-right:5px">ʕ</item>
+                     </list>                     
                   </cell>
                </row>
             </table>
@@ -454,8 +522,10 @@
 </egXML>
             <p rendition="#exampleSource">(Source: The VICAV Dictionary of Egyptian Arabic)</p>
             
-            <p>Encoding alternatives considered were p/table and the TEI/P5 element charDecl. The element table does not exist anywhere else in Lex-0 and charDecl   
-               was discarded as its defintion restricts it to "non-standard characters, glyphs, or ligatures that are missing from the standard Unicode character set".</p>
+            <p>Encoding alternatives considered were <gi>p</gi>/<gi>table</gi> and the TEI/P5 <gi>charDecl</gi> element. 
+               The element <gi>table</gi> is not used elsewhere in TEI Lex-0 and <gi>charDecl</gi>   
+               was discarded as its defintion restricts it to "non-standard characters, glyphs, or 
+               ligatures that are missing from the standard Unicode character set".</p>
          </div>
          
          <div>
@@ -545,7 +615,7 @@
 <egXML xmlns="http://www.tei-c.org/ns/Examples" valid="true" xml:space="preserve">…
 
 <fs type="change">
-   <f name="who">​<symbol value="stephanP"/></f>
+   <f name="who">​<string>Stephan Procházka</string></f>
    <f name="when"><symbol value="2014-09-17"/>​ </f>​   
    <f name="status">​<symbol value="released"/>​ </f>​ 
 </fs>
@@ -1789,7 +1859,7 @@
                               
                
                <div>
-                  <head xml:id="arVerbForms">Verb forms Arabic)</head>
+                  <head xml:id="arVerbForms">Verb forms (Arabic)</head>
                   <p>All entries of verbs are furnished with at least one verb form, the 3rd person, singular imperfective 
                      which is encoded in the following manner.</p>
                   
@@ -1893,12 +1963,14 @@
                -->
                
                <div>
-                  <head xml:id="pragmatics">pragmatics</head>
-                  <p>This @type value is used in usg elements.</p>
+                  <head xml:id="pragmatics"><gi>gram</gi> vs. <gi>usg</gi></head>
+                  <p>While <gi>gram</gi> is used for standardized grammatical categories and morphosyntactic features 
+                     (such as part of speech, gender, number, tense, or syntactic subcategorization frames, <gi>usg</gi> with @type="hint" is 
+                     meant for prose-like communicative, pragmatic or contextual explanations.</p>
                   <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:space="preserve">…
    
 <sense xml:id="VDEA.s_abla_001_0">
-   <usg type="pragmatics" xml:lang="en">used to respectfully address an older woman, such as e.g. teachers etc.</usg>
+   <gramGrp><usg type="hint" xml:lang="en">used to respectfully address an older woman, such as e.g. teachers etc.</usg></gramGrp>
    
    <cit type="translationEquivalent">
       <form><orth xml:lang="en">Miss</orth></form>
@@ -2175,6 +2247,16 @@
             <head>Senses</head>
             <p>Senses can have grammatical information (see chapter <tag>gramGrp</tag> in senses)
                and information specifying usage domains and or semantic categories.</p>
+            <p>The order of elements in senses is:
+               
+               <list>
+                  <item>xr[@type="synonymy"]</item>
+                  <item>gramGrp</item>
+                  <item>usg</item>
+                  <item>def</item>
+                  <item>cit[@type="translationEquivalent"]</item>
+               </list>
+            </p>
 
             <div>
                <head xml:id="domainLabels">Domain labels</head>
@@ -2253,7 +2335,7 @@
                
                <p>Over time, the value "toponym" in gram[@type="pos"] has been replaced by these labels. Note that the 
                ana attribute can have several values.</p>   
-               <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:space="preserve">…
+               <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:space="preserve" xml:id="properNoun_01">…
 
 <gramGrp>
    <gram type="pos">properNoun</gram>
@@ -2293,6 +2375,33 @@
    
 … 
 </egXML>
+            </div>
+            
+            <div>
+               <head>Definitions</head>
+               <p><note style="display: none;">checked</note>The <gi>def</gi> element provides a formal, monolingual explanation of a headword's meaning (<ref target="#properNoun_01">cf.</ref>).</p>
+               
+               <p><note style="display: none;">checked</note>In the isiZulu dictionary, this element is used to explain the meaning of ideophones. Multiple <gi>def</gi> elements may appear within a single <gi>sense</gi>.</p>
+               <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:space="preserve">…
+
+<form type="lemma">
+   <orth xml:lang="zu">bha</orth>
+</form>
+
+<gramGrp>
+   <gram type="pos">ideophone</gram>
+   <gram type="stem" xml:lang="zu">bha</gram>
+</gramGrp>
+
+<sense xml:id="CIEID.s_CIEID.bha_001_0">
+   <def xml:lang="en">of being clear</def>
+   <def xml:lang="en">of being bright</def>
+   <def xml:lang="en">of being open</def>
+   …
+</sense>
+… 
+</egXML>
+<p rendition="#exampleSource">(Source: The Concise isiZulu-English Internet Dictionary)</p>
             </div>
             
             <div>
@@ -2522,13 +2631,13 @@
                   the approach outlined in the previous chapter. A construction may comprise (1) a
                   ref[@type="oRef"] element, (2) one or more seg[@type="constrPart"] elements that
                   can be linked to concepts in the associated taxonomy, and (3) intervening plain
-                  text.</p>
+                  text. Because of (3), the gram elements need to have an @xml:lang attribute.</p>
 
                <p>Linking to the taxonomy is accomplished through <att>valueDatacat</att>
                   attributes.</p>
                <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:space="preserve">…
 
-<gram type="construction" xml:space="preserve">
+<gram type="construction" xml:lang="ar-Latn" xml:space="preserve">
    <ref type="oRef"/> ​<seg type="constrPart" valueDatcat="#pronSuffix"/>
 </gram>
                   
@@ -2538,7 +2647,7 @@
                   inside of <tag>ref[@type="oRef"]</tag>.</p>
                <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:space="preserve">…
 
-<gram type="construction" xml:space="preserve"><ref type="oRef">baʔā</ref>-li-<seg type="constrPart" valueDatcat="#pronSuffix"/> <seg type="constrPart" valueDatcat="#timeExpression"/></gram>
+<gram type="construction" xml:lang="ar-Latn" xml:space="preserve"><ref type="oRef">baʔā</ref>-li-<seg type="constrPart" valueDatcat="#pronSuffix"/> <seg type="constrPart" valueDatcat="#timeExpression"/></gram>
                   
 …</egXML>
 
@@ -2546,7 +2655,7 @@
                   select sprecific forms.</p>
                <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:space="preserve">…
 
-<gram type="construction" xml:space="preserve"><ref type="oRef" valueDatcat="#imperative"/>-<seg type="constrPart" valueDatcat="#persSuffix"/> <seg type="constrPart" valueDatcat="#imperfectiveVerb"/></gram>
+<gram type="construction" xml:lang="ar-Latn" xml:space="preserve"><ref type="oRef" valueDatcat="#imperative"/>-<seg type="constrPart" valueDatcat="#persSuffix"/> <seg type="constrPart" valueDatcat="#imperfectiveVerb"/></gram>
                   
 …</egXML>
 
@@ -11269,23 +11378,46 @@ list of values. Typical values might be <mentioned>IPA</mentioned>,
     de datos terminológicos, contiene información gramatical relativa al término, palabra o forma.</desc><desc xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2007-01-21" xml:lang="it">all'interno di una voce in un dizionario o di un file
     terminologico, contiene informazioni relative a un termine, una parola o una forma.</desc><classes><memberOf key="att.global"/><memberOf key="att.lexicographic"/><memberOf key="att.typed"/><memberOf key="model.morphLike"/></classes><content><macroRef xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" key="macro.lexicalParaContent"/></content><constraintSpec ident="gram-constraints" scheme="schematron">
                      <constraint>
+
+                        <s:pattern>
+                           <s:rule context="tei:gram[tei:seg|tei:ref]">
+                              <s:assert test="exists(@xml:space)">a gram with seg's needs to have xml:space="preserve"</s:assert>
+                           </s:rule>
+                        </s:pattern>
+                        
+                        <s:pattern>
+                           <s:rule context="tei:gram[@type = 'pos']">
+                              <s:assert test=".=('absolutePronoun', 'adjective','adjectivePhrase','adverb','defArticle','collectiveNoun',                               'conjunction','demonstrativeParticle','discourseParticle','elative',                               'existential','fraction','genitiveParticle','indefArticle', 'indefinite', 'indefinitePronoun','interjection','interrogative',                               'interrogativeAdverb','interrogativePronoun','negationParticle','nomenVicis','nominalLinker','noun','nounPhrase',                               'numeral','ordinalNumber','particle','personalName',                               'personalPronoun','preposition','prepositionalPhrase', 'presentativeParticle', 'pronoun','pronounSuffix','properName',                               'properNoun','pseudoVerb','quantifier','reflexivePronoun','relativeParticle','relativePronoun','responseParticle','unitNoun','verb','verbalNoun'                               )">Value of @pos is not valid.</s:assert>
+                           </s:rule>
+                        </s:pattern>
+                        
+                        <s:pattern>
+                           <s:rule context="tei:gram[@type = 'msd']">
+                              <s:assert test=".=('adverbial','associative','conjunctive','copulative','instrumental','locative','vocative'                                  )">Value of @pos is not valid.</s:assert>
+                           </s:rule>
+                        </s:pattern>
+                        
+                        <s:pattern>
+                           <s:rule context="tei:gram[@type = 'degree']">
+                              <s:assert test="normalize-space(.) = 'elative'">'gram' elements with type 'degree' can only have the value 'elative'</s:assert>
+                           </s:rule>
+                        </s:pattern>
+                        
+                        <s:pattern>
+                           <s:rule context="tei:gram[@type='construction']">
+                              <s:assert test="exists(@xml:space)">Constructions need to have @xml:space="preserve"</s:assert>
+                              <s:assert test="exists(@xml:lang)">Constructions need to have @xml:lang</s:assert>
+                           </s:rule>
+                        </s:pattern>
+                        
+                        <s:pattern>
+                           <s:rule context="tei:gram[@type='construction']">                           
+                              <s:assert test="exists(@xml:lang)">Constructions need to have xml:lang</s:assert>
+                           </s:rule>
+                        </s:pattern>
+                        
                         <s:rule context="tei:gram">
                            <s:assert test="parent::tei:gramGrp">gram must be a direct child of gramGrp</s:assert>
-                        </s:rule>
-                        
-                        <s:rule context="tei:gram[@type = 'pos']">
-                           <s:assert test=".=('adjective','adjectivePhrase','adverb','defArticle','collectiveNoun',                               'conjunction','demonstrativeParticle','discourseParticle','elative',                               'existential','fraction','genitiveParticle','indefArticle', 'indefinite', 'indefinitePronoun','interjection','interrogative',                               'interrogativeAdverb','interrogativePronoun','negationParticle','nomenVicis','nominalLinker','noun','nounPhrase',                               'numeral','ordinalNumber','particle','personalName',                               'personalPronoun','preposition','prepositionalPhrase', 'presentativeParticle', 'pronoun','pronounSuffix','properName',                               'properNoun','pseudoVerb','quantifier','reflexivePronoun','relativeParticle','relativePronoun','responseParticle','unitNoun','verb','verbalNoun'                               )">Value of @pos is not valid.</s:assert>
-                                                         
-                        </s:rule>                                                
-                        
-                        <s:rule context="tei:gram[@type = 'degree']">
-                           <s:assert test="normalize-space(.) = 'elative'">'gram' elements with type 'degree' can only have the value 'elative'</s:assert>
-                        </s:rule>
-                        <s:rule context="tei:gram[@type='construction']">
-                           <s:assert test="exists(@xml:space)">Constructions need to have xml:space="preserve"</s:assert>
-                        </s:rule>
-                        <s:rule context="tei:gram[@type='construction']">                           
-                           <s:assert test="exists(@xml:lang)">Constructions need to have xml:lang</s:assert>
                         </s:rule>
                      </constraint>
                   </constraintSpec><attList><attDef ident="space" ns="http://www.w3.org/XML/1998/namespace" usage="opt">
@@ -11466,7 +11598,13 @@ list of values. Typical values might be <mentioned>IPA</mentioned>,
   </exemplum><listRef xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude">
     <ref target="https://www.tei-c.org/release/doc/tei-p5-doc/en/html/DI.html#DITPGR">10.3.2. Grammatical Information</ref>
   </listRef></elementSpec><elementSpec rend="change" module="dictionaries" xml:id="gi-def" ident="def"><gloss xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2005-01-14" xml:lang="en">definition</gloss><gloss xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2007-12-20" xml:lang="ko">정의</gloss><gloss xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2007-05-02" xml:lang="zh-TW">定義</gloss><gloss xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2007-06-12" xml:lang="fr">définition</gloss><gloss xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2007-05-04" xml:lang="es">definición</gloss><gloss xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2007-01-21" xml:lang="it">definizione</gloss><gloss xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2024-08-08" xml:lang="ja">定義</gloss><desc xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2005-01-14" xml:lang="en">contains definition text in a dictionary entry.</desc><desc xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2007-12-20" xml:lang="ko">사전 표제 항목의 정의 텍스트를 포함한다.</desc><desc xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2007-05-02" xml:lang="zh-TW">包含詞條中的定義文。</desc><desc xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2008-04-05" xml:lang="ja">辞書項目における定義を示す。</desc><desc xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2009-02-23" xml:lang="fr">contient le texte de la définition dans une entrée de dictionnaire.</desc><desc xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2007-05-04" xml:lang="es">contiene el texto de definición en una entrada de
-    diccionario.</desc><desc xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2007-01-21" xml:lang="it">contiene una definizione in una voce di dizionario.</desc><classes xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude"><memberOf key="model.sensePart"/><memberOf key="att.global"/><memberOf key="att.lexicographic"/></classes><content xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude"><macroRef key="macro.lexicalParaContent"/></content><exemplum xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" xml:lang="en">
+    diccionario.</desc><desc xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2007-01-21" xml:lang="it">contiene una definizione in una voce di dizionario.</desc><classes><memberOf key="model.sensePart"/><memberOf key="att.global"/><memberOf key="att.lexicographic"/></classes><content><macroRef xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" key="macro.lexicalParaContent"/></content><constraintSpec ident="def-requires-xml-lang" scheme="schematron">
+                     <constraint>
+                        <s:rule context="tei:def">
+                           <s:assert test="@xml:lang">The &lt;def&gt; element must have an @xml:lang attribute. </s:assert>
+                        </s:rule>
+                     </constraint>
+                  </constraintSpec><exemplum xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" xml:lang="en">
     <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:id="gi-def-egXML-id">
       <entry>
         <form>
@@ -11638,7 +11776,14 @@ list of values. Typical values might be <mentioned>IPA</mentioned>,
     <p rend="dataDesc"> 句レベル要素と共に文字データを含むかもしれない。 </p>
   </remarks><listRef xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude">
     <ref target="https://www.tei-c.org/release/doc/tei-p5-doc/en/html/DI.html#DITPET">10.3.4. Etymological Information</ref>
-  </listRef></elementSpec><elementSpec rend="change" module="dictionaries" xml:id="gi-usg" ident="usg"><gloss xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2005-01-14" xml:lang="en">usage</gloss><gloss xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2008-10-02" xml:lang="fr">usage</gloss><gloss xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2007-12-20" xml:lang="ko">용법</gloss><gloss xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2007-05-02" xml:lang="zh-TW">字詞使用資訊</gloss><gloss xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2007-05-04" xml:lang="es">uso</gloss><gloss xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2007-01-21" xml:lang="it">uso</gloss><desc xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2005-01-14" xml:lang="en">contains usage information in a dictionary entry.</desc><desc xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2009-05-27" xml:lang="fr">contient, dans une entrée de dictionnaire, les informations sur son usage.</desc><desc xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2007-12-20" xml:lang="ko">사전 표제 항목에 용법 정보를 포함한다.</desc><desc xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2007-05-02" xml:lang="zh-TW">包含辭條中的使用資訊。</desc><desc xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2008-04-05" xml:lang="ja">辞書項目中にある用例情報を示す。</desc><desc xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2007-05-04" xml:lang="es">contiene la información sobre el uso en la entrada de un diccionario.</desc><desc xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2007-01-21" xml:lang="it">in una voce di dizionario, contiene informazioni sull'uso.</desc><classes><memberOf key="model.sensePart"/><memberOf key="att.global"/><memberOf key="att.lexicographic"/><memberOf key="att.typed"/><memberOf key="model.entryPart.top"/><memberOf key="model.lexicalRefinement"/></classes><content><alternate minOccurs="1" maxOccurs="1"><elementRef key="name" minOccurs="0" maxOccurs="unbounded"/><macroRef key="macro.lexicalParaContent"/></alternate></content><constraintSpec ident="name-in-usg" scheme="schematron">
+  </listRef></elementSpec><elementSpec rend="change" module="dictionaries" xml:id="gi-usg" ident="usg"><gloss xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2005-01-14" xml:lang="en">usage</gloss><gloss xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2008-10-02" xml:lang="fr">usage</gloss><gloss xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2007-12-20" xml:lang="ko">용법</gloss><gloss xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2007-05-02" xml:lang="zh-TW">字詞使用資訊</gloss><gloss xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2007-05-04" xml:lang="es">uso</gloss><gloss xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2007-01-21" xml:lang="it">uso</gloss><desc xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2005-01-14" xml:lang="en">contains usage information in a dictionary entry.</desc><desc xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2009-05-27" xml:lang="fr">contient, dans une entrée de dictionnaire, les informations sur son usage.</desc><desc xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2007-12-20" xml:lang="ko">사전 표제 항목에 용법 정보를 포함한다.</desc><desc xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2007-05-02" xml:lang="zh-TW">包含辭條中的使用資訊。</desc><desc xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2008-04-05" xml:lang="ja">辞書項目中にある用例情報を示す。</desc><desc xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2007-05-04" xml:lang="es">contiene la información sobre el uso en la entrada de un diccionario.</desc><desc xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2007-01-21" xml:lang="it">in una voce di dizionario, contiene informazioni sull'uso.</desc><classes><memberOf key="model.sensePart"/><memberOf key="att.global"/><memberOf key="att.lexicographic"/><memberOf key="att.typed"/><memberOf key="model.entryPart.top"/><memberOf key="model.lexicalRefinement"/></classes><content><alternate minOccurs="1" maxOccurs="1"><elementRef key="name" minOccurs="0" maxOccurs="unbounded"/><macroRef key="macro.lexicalParaContent"/></alternate></content><constraintSpec ident="usg-hint" scheme="schematron">
+                     <constraint>
+                       <s:rule context="tei:usg[@type = 'hint']">
+                          <s:assert test="parent::tei:gramGrp">usg[@type="hint"] must be inside of gramGrp</s:assert>
+                          <s:assert test="@xml:lang">usg[@type="hint"] must have @xml:lang</s:assert>
+                       </s:rule>
+                     </constraint>
+                  </constraintSpec><constraintSpec ident="name-in-usg" scheme="schematron">
                      <desc>assert that only usg type geographic contain a name element</desc>
                      <constraint>
                         <s:rule context="tei:usg[not(@type = 'geographic') and not(@type='socioCultural') and not(@type='pragmatics')]">
@@ -16335,35 +16480,19 @@ rasgo.</desc>
   <listRef>
     <ptr target="#FSBI" type="div3"/>
   </listRef>
-</elementSpec><elementSpec xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" module="iso-fs" xml:id="gi-f" ident="f">
-  <gloss versionDate="2007-07-05" xml:lang="en">feature</gloss>
-  <gloss versionDate="2007-12-20" xml:lang="ko">자질</gloss>
-  <gloss versionDate="2007-05-02" xml:lang="zh-TW">功能</gloss>
-  <gloss versionDate="2007-06-12" xml:lang="fr">trait</gloss>
-  <gloss versionDate="2007-05-04" xml:lang="es">Rasgo</gloss>
-  <gloss versionDate="2007-01-21" xml:lang="it">un tratto</gloss>
-  <desc versionDate="2005-01-14" xml:lang="en">represents a <term>feature value specification</term>, that
-  is, the association of a name with a value of any of several different types.</desc>
-  <desc versionDate="2007-12-20" xml:lang="ko"><term>feature value specification</term>, 즉, 이름과 몇 가지 다른 유형의 값을 연결시킨다.</desc>
-  <desc versionDate="2007-05-02" xml:lang="zh-TW">表示一個<term>功能值細節</term>，即一項名稱與任一種不同類型值之間的關連。</desc>
-  <desc versionDate="2008-04-05" xml:lang="ja">素性値定義を示す。すなわち、素性名とその様々な値を示す。</desc>
-  <desc versionDate="2007-06-12" xml:lang="fr">représente une <term>spécification
+</elementSpec><elementSpec xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" rend="change" module="iso-fs" xml:id="gi-f" ident="f"><gloss versionDate="2007-07-05" xml:lang="en">feature</gloss><gloss versionDate="2007-12-20" xml:lang="ko">자질</gloss><gloss versionDate="2007-05-02" xml:lang="zh-TW">功能</gloss><gloss versionDate="2007-06-12" xml:lang="fr">trait</gloss><gloss versionDate="2007-05-04" xml:lang="es">Rasgo</gloss><gloss versionDate="2007-01-21" xml:lang="it">un tratto</gloss><desc versionDate="2005-01-14" xml:lang="en">represents a <term>feature value specification</term>, that
+  is, the association of a name with a value of any of several different types.</desc><desc versionDate="2007-12-20" xml:lang="ko"><term>feature value specification</term>, 즉, 이름과 몇 가지 다른 유형의 값을 연결시킨다.</desc><desc versionDate="2007-05-02" xml:lang="zh-TW">表示一個<term>功能值細節</term>，即一項名稱與任一種不同類型值之間的關連。</desc><desc versionDate="2008-04-05" xml:lang="ja">素性値定義を示す。すなわち、素性名とその様々な値を示す。</desc><desc versionDate="2007-06-12" xml:lang="fr">représente une <term>spécification
       trait-valeur</term>, c'est-à-dire l'association d'un nom avec une valeur d’un type quelconque
-      parmi plusieurs.</desc>
-  <desc versionDate="2007-05-04" xml:lang="es">representa una <term>feature value specification (especificación de valor de rasgo)</term>, es decir, la asociación de un nombre con un valor de cualquier de los diferentes tipos.</desc>
-  <desc versionDate="2007-01-21" xml:lang="it">rappresenta una <term>feature value specification</term>, cioè l'associazione di un nome con il valore di uno qualsiasi di diversi tratti.</desc>
-  <classes>
-    <memberOf key="att.global"/>
-    <memberOf key="att.datcat"/>
-  </classes>
-  <content>
-    <alternate minOccurs="1" maxOccurs="1">
-      <textNode/>
-      <classRef key="model.featureVal"/>
-    </alternate>    
-  </content>
-  <attList>
-    <attDef ident="name" usage="req">
+      parmi plusieurs.</desc><desc versionDate="2007-05-04" xml:lang="es">representa una <term>feature value specification (especificación de valor de rasgo)</term>, es decir, la asociación de un nombre con un valor de cualquier de los diferentes tipos.</desc><desc versionDate="2007-01-21" xml:lang="it">rappresenta una <term>feature value specification</term>, cioè l'associazione di un nome con il valore di uno qualsiasi di diversi tratti.</desc><classes><memberOf key="att.global"/><memberOf key="att.datcat"/></classes><content><alternate minOccurs="1" maxOccurs="1"><textNode/><classRef key="model.featureVal"/></alternate></content><constraintSpec ident="f-distinction" scheme="schematron">
+                     <constraint>                        
+                        <s:rule context="tei:f[@name='who']">
+                           <s:assert test="tei:string">the child of f who should be a string</s:assert>
+                        </s:rule>
+                        <s:rule context="tei:f[@name!='who']">
+                           <s:assert test="tei:symbol">the child of f when or status should be a symbol</s:assert>
+                        </s:rule>
+                     </constraint>
+                  </constraintSpec><attList><attDef ident="name" usage="req">
       <desc versionDate="2012-10-10" xml:lang="en">a single word which follows the rules defining a
         legal XML name (see <ptr target="https://www.w3.org/TR/REC-xml/#dt-name"/>), providing a name for the feature.</desc>
       <desc versionDate="2007-12-20" xml:lang="ko">자질에 대한 이름을 제공한다.</desc>
@@ -16373,8 +16502,7 @@ rasgo.</desc>
       <desc versionDate="2007-05-04" xml:lang="es">proporciona un nombre para un rasgo.</desc>
       <desc versionDate="2007-01-21" xml:lang="it">fornisce il nome del tratto.</desc>
       <datatype><dataRef key="teidata.name"/></datatype>
-    </attDef>
-    <attDef ident="fVal" usage="opt">
+    </attDef><attDef ident="fVal" usage="opt">
       <gloss versionDate="2007-07-04" xml:lang="en">feature value</gloss>
       <gloss versionDate="2007-12-20" xml:lang="ko">자질 값</gloss>
       <gloss versionDate="2008-04-06" xml:lang="es">valor del rasgo</gloss>
@@ -16402,50 +16530,41 @@ rasgo.</desc>
 	当該属性の値は、参照された要素内容とされる。
 	</p>
       </remarks>
-    </attDef>
-  </attList>
-  <exemplum xml:lang="en">
+    </attDef></attList><exemplum xml:lang="en">
     <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:id="gi-f-egXML-ct" source="#UND">
       <f name="gender">
         <symbol value="feminine"/>
       </f>
     </egXML>
-  </exemplum>
-  <exemplum versionDate="2008-04-06" xml:lang="fr">
+  </exemplum><exemplum versionDate="2008-04-06" xml:lang="fr">
     <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:id="gi-f-egXML-vc" source="#UND">
       <f name="gender">
         <symbol value="feminine"/>
       </f>
     </egXML>
-  </exemplum>
-  <exemplum xml:lang="en">
+  </exemplum><exemplum xml:lang="en">
     <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:id="gi-f-egXML-sp">
       <fs>
         <f name="voice">active</f>
         <f name="tense">SimPre</f>
       </fs>
     </egXML>
-  </exemplum>
-  <remarks ident="f-remarks" versionDate="2012-04-20" xml:lang="en">
+  </exemplum><remarks ident="f-remarks" versionDate="2012-04-20" xml:lang="en">
     <p>The content of <gi>f</gi> may be textual, with the assumption
     that the data type of the feature value is determined by the
     schema—this is the approach used in many
     language-technology-oriented projects and recommendations.</p>
-  </remarks>
-  <remarks ident="f-remarks" versionDate="2007-06-12" xml:lang="fr">
+  </remarks><remarks ident="f-remarks" versionDate="2007-06-12" xml:lang="fr">
     <p>Si l'élément est vide, une valeur doit être fournie pour l'attribut
             <att>fVal</att>.</p>
-  </remarks>
-  <remarks ident="f-remarks" versionDate="2008-04-05" xml:lang="ja">
+  </remarks><remarks ident="f-remarks" versionDate="2008-04-05" xml:lang="ja">
     <p>
     参照先の要素が空要素の場合、属性<att>fVal</att>が示す対象となる値
     が用意されていなければならない。
     </p>
-  </remarks>
-  <listRef>
+  </remarks><listRef>
     <ptr target="#FSBI" type="div3"/>
-  </listRef>
-</elementSpec><elementSpec xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" rend="change" module="iso-fs" xml:id="gi-symbol" ident="symbol"><gloss versionDate="2007-07-04" xml:lang="en">symbolic value</gloss><gloss versionDate="2007-12-20" xml:lang="ko">기호 값</gloss><gloss versionDate="2007-05-02" xml:lang="zh-TW">符號值</gloss><gloss versionDate="2007-06-12" xml:lang="fr">valeur symbolique</gloss><gloss versionDate="2007-05-04" xml:lang="es">valor simbólico</gloss><gloss versionDate="2007-01-21" xml:lang="it">valore simbolico</gloss><desc versionDate="2005-01-14" xml:lang="en">represents the value part of a feature-value specification
+  </listRef></elementSpec><elementSpec xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" rend="change" module="iso-fs" xml:id="gi-symbol" ident="symbol"><gloss versionDate="2007-07-04" xml:lang="en">symbolic value</gloss><gloss versionDate="2007-12-20" xml:lang="ko">기호 값</gloss><gloss versionDate="2007-05-02" xml:lang="zh-TW">符號值</gloss><gloss versionDate="2007-06-12" xml:lang="fr">valeur symbolique</gloss><gloss versionDate="2007-05-04" xml:lang="es">valor simbólico</gloss><gloss versionDate="2007-01-21" xml:lang="it">valore simbolico</gloss><desc versionDate="2005-01-14" xml:lang="en">represents the value part of a feature-value specification
   which contains one of a finite list of symbols.</desc><desc versionDate="2007-12-20" xml:lang="ko">유한한 목록의 기호 중 하나를 포함하는 자질-값 명세에서 값 부분을 표시한다.</desc><desc versionDate="2007-05-02" xml:lang="zh-TW">表示功能值細節的值部分資訊，包含限定符號列表中的其中一項。</desc><desc versionDate="2008-04-05" xml:lang="ja">記号リスト中のいち項目を含む素性値規定のうち、値の部分を示す。</desc><desc versionDate="2007-06-12" xml:lang="fr">représente la partie valeur d'une spécification
       trait-valeur qui contient un symbole extrait d'une liste finie.</desc><desc versionDate="2007-05-04" xml:lang="es">representa la parte del valor de una especificación de valor de rasgo que contiene uno de una lista finita de símbolos.</desc><desc versionDate="2007-01-21" xml:lang="it">rappresenta la parte di valore di una specifica del valore dei tratti che contiene un simbolo da una lista chiusa di simboli.</desc><classes><memberOf key="model.featureVal"/><memberOf key="att.global"/><memberOf key="att.datcat"/></classes><content><empty/></content><attList><attDef ident="value" usage="req">
       <desc versionDate="2005-01-14" xml:lang="en">supplies a symbolic value for the feature, one of a finite list that
