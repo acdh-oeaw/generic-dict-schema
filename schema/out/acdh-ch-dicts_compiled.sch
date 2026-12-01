@@ -1271,9 +1271,9 @@
       <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl" context="tei:gram[@type = 'pos']"/>
       <!--ASSERT -->
       <xsl:choose>
-         <xsl:when test=".=('absolutePronoun', 'adjective','adjectivePhrase','adverb','defArticle','collectiveNoun',                               'conjunction','demonstrativeParticle','discourseParticle','elative',                               'existential','fraction','genitiveParticle','indefArticle', 'indefinite', 'indefinitePronoun','interjection','interrogative',                               'interrogativeAdverb','interrogativePronoun','negationParticle','nomenVicis','nominalLinker','noun','nounPhrase',                               'numeral','ordinalNumber','particle','personalName',                               'personalPronoun','preposition','prepositionalPhrase', 'presentativeParticle', 'pronoun','pronounSuffix','properName',                               'properNoun','pseudoVerb','quantifier','reflexivePronoun','relativeParticle','relativePronoun','responseParticle','unitNoun','verb','verbalNoun'                               )"/>
+         <xsl:when test=".=('absolutePronoun','adjective','adjectivePhrase','adverb','adverbialPhrase','auxiliary','defArticle','collectiveNoun',                               'collectiveNoun','commonNoun','complexPreposition','conjunction','copula','demonstrative','demonstrativeParticle','demonstrativePronoun',                               'discourseParticle','elative',                               'existential','existentialMarker', 'fraction','genitiveMarker','indefArticle', 'indefinite', 'indefinitePronoun','instanceNoun','interjection','interrogative',                               'interrogativeAdverb','interrogativePronoun','modal','modalVerb','negation','negationParticle','nomenVicis','nominalLinker','noun','nounPhrase',                               'numeral','ordinalNumber','particle','personalName',                               'personalPronoun','phrase','preposition','prepositionalPhrase','presentative', 'pronoun','pronounSuffix','properName',                               'properNoun','pseudoVerb','quantifier','reflexivePronoun','relativeParticle','relativePronoun','responseParticle','unitNoun',                               'verb','verbalNoun','verbPhrase','vocativeParticle'                               )"/>
          <xsl:otherwise>
-            <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl" test=".=('absolutePronoun', 'adjective','adjectivePhrase','adverb','defArticle','collectiveNoun', 'conjunction','demonstrativeParticle','discourseParticle','elative', 'existential','fraction','genitiveParticle','indefArticle', 'indefinite', 'indefinitePronoun','interjection','interrogative', 'interrogativeAdverb','interrogativePronoun','negationParticle','nomenVicis','nominalLinker','noun','nounPhrase', 'numeral','ordinalNumber','particle','personalName', 'personalPronoun','preposition','prepositionalPhrase', 'presentativeParticle', 'pronoun','pronounSuffix','properName', 'properNoun','pseudoVerb','quantifier','reflexivePronoun','relativeParticle','relativePronoun','responseParticle','unitNoun','verb','verbalNoun' )">
+            <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl" test=".=('absolutePronoun','adjective','adjectivePhrase','adverb','adverbialPhrase','auxiliary','defArticle','collectiveNoun', 'collectiveNoun','commonNoun','complexPreposition','conjunction','copula','demonstrative','demonstrativeParticle','demonstrativePronoun', 'discourseParticle','elative', 'existential','existentialMarker', 'fraction','genitiveMarker','indefArticle', 'indefinite', 'indefinitePronoun','instanceNoun','interjection','interrogative', 'interrogativeAdverb','interrogativePronoun','modal','modalVerb','negation','negationParticle','nomenVicis','nominalLinker','noun','nounPhrase', 'numeral','ordinalNumber','particle','personalName', 'personalPronoun','phrase','preposition','prepositionalPhrase','presentative', 'pronoun','pronounSuffix','properName', 'properNoun','pseudoVerb','quantifier','reflexivePronoun','relativeParticle','relativePronoun','responseParticle','unitNoun', 'verb','verbalNoun','verbPhrase','vocativeParticle' )">
                <xsl:attribute name="location">
                   <xsl:apply-templates select="." mode="schematron-select-full-path"/>
                </xsl:attribute>
@@ -1293,13 +1293,13 @@
       <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl" context="tei:gram[@type = 'msd']"/>
       <!--ASSERT -->
       <xsl:choose>
-         <xsl:when test=".=('adverbial','associative','conjunctive','copulative','instrumental','locative','vocative'                                  )"/>
+         <xsl:when test=".=('activeParticiple','adverbial','associative','conjunctive','copulative','instrumental','locative','passiveParticiple','prefix','vocative'                                  )"/>
          <xsl:otherwise>
-            <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl" test=".=('adverbial','associative','conjunctive','copulative','instrumental','locative','vocative' )">
+            <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl" test=".=('activeParticiple','adverbial','associative','conjunctive','copulative','instrumental','locative','passiveParticiple','prefix','vocative' )">
                <xsl:attribute name="location">
                   <xsl:apply-templates select="." mode="schematron-select-full-path"/>
                </xsl:attribute>
-               <svrl:text>Value of @pos is not valid.</svrl:text>
+               <svrl:text>Value of @msd is not valid.</svrl:text>
             </svrl:failed-assert>
          </xsl:otherwise>
       </xsl:choose>
@@ -1570,13 +1570,13 @@
       <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl" context="tei:usg[@type = 'hint']"/>
       <!--ASSERT -->
       <xsl:choose>
-         <xsl:when test="parent::tei:gramGrp"/>
+         <xsl:when test="parent::tei:sense"/>
          <xsl:otherwise>
-            <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl" test="parent::tei:gramGrp">
+            <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl" test="parent::tei:sense">
                <xsl:attribute name="location">
                   <xsl:apply-templates select="." mode="schematron-select-full-path"/>
                </xsl:attribute>
-               <svrl:text>usg[@type="hint"] must be inside of gramGrp</svrl:text>
+               <svrl:text>usg[@type="hint"] must be directly inside of sense</svrl:text>
             </svrl:failed-assert>
          </xsl:otherwise>
       </xsl:choose>

@@ -5,7 +5,7 @@
          xmlns:xlink="http://www.w3.org/1999/xlink"
          datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes"
          ns="http://www.tei-c.org/ns/1.0"><!--
-Schema generated from ODD source 2026-11-22T07:07:47Z. . 
+Schema generated from ODD source 2026-12-01T11:07:16Z. . 
 TEI Edition:  
 TEI Edition Location: https://www.tei-c.org/Vault/P5// 
   
@@ -4076,14 +4076,14 @@ Suggested values include: 1] mainEntry; 2] wordFamily; 3] homonymicEntry; 4] rel
                     xmlns:rng="http://relaxng.org/ns/structure/1.0"
                     xmlns:s="http://purl.oclc.org/dsdl/schematron">
             <s:rule context="tei:gram[@type = 'pos']">
-               <s:assert test=".=('absolutePronoun', 'adjective','adjectivePhrase','adverb','defArticle','collectiveNoun',                               'conjunction','demonstrativeParticle','discourseParticle','elative',                               'existential','fraction','genitiveParticle','indefArticle', 'indefinite', 'indefinitePronoun','interjection','interrogative',                               'interrogativeAdverb','interrogativePronoun','negationParticle','nomenVicis','nominalLinker','noun','nounPhrase',                               'numeral','ordinalNumber','particle','personalName',                               'personalPronoun','preposition','prepositionalPhrase', 'presentativeParticle', 'pronoun','pronounSuffix','properName',                               'properNoun','pseudoVerb','quantifier','reflexivePronoun','relativeParticle','relativePronoun','responseParticle','unitNoun','verb','verbalNoun'                               )">Value of @pos is not valid.</s:assert>
+               <s:assert test=".=('absolutePronoun','adjective','adjectivePhrase','adverb','adverbialPhrase','auxiliary','defArticle','collectiveNoun',                               'collectiveNoun','commonNoun','complexPreposition','conjunction','copula','demonstrative','demonstrativeParticle','demonstrativePronoun',                               'discourseParticle','elative',                               'existential','existentialMarker', 'fraction','genitiveMarker','indefArticle', 'indefinite', 'indefinitePronoun','instanceNoun','interjection','interrogative',                               'interrogativeAdverb','interrogativePronoun','modal','modalVerb','negation','negationParticle','nomenVicis','nominalLinker','noun','nounPhrase',                               'numeral','ordinalNumber','particle','personalName',                               'personalPronoun','phrase','preposition','prepositionalPhrase','presentative', 'pronoun','pronounSuffix','properName',                               'properNoun','pseudoVerb','quantifier','reflexivePronoun','relativeParticle','relativePronoun','responseParticle','unitNoun',                               'verb','verbalNoun','verbPhrase','vocativeParticle'                               )">Value of @pos is not valid.</s:assert>
             </s:rule>
          </s:pattern>
          <s:pattern xmlns="http://www.tei-c.org/ns/1.0"
                     xmlns:rng="http://relaxng.org/ns/structure/1.0"
                     xmlns:s="http://purl.oclc.org/dsdl/schematron">
             <s:rule context="tei:gram[@type = 'msd']">
-               <s:assert test=".=('adverbial','associative','conjunctive','copulative','instrumental','locative','vocative'                                  )">Value of @pos is not valid.</s:assert>
+               <s:assert test=".=('activeParticiple','adverbial','associative','conjunctive','copulative','instrumental','locative','passiveParticiple','prefix','vocative'                                  )">Value of @msd is not valid.</s:assert>
             </s:rule>
          </s:pattern>
          <s:pattern xmlns="http://www.tei-c.org/ns/1.0"
@@ -4354,7 +4354,7 @@ Suggested values include: 1] mainEntry; 2] wordFamily; 3] homonymicEntry; 4] rel
             <s:rule xmlns="http://www.tei-c.org/ns/1.0"
                     xmlns:s="http://purl.oclc.org/dsdl/schematron"
                     context="tei:usg[@type = 'hint']">
-               <s:assert test="parent::tei:gramGrp">usg[@type="hint"] must be inside of gramGrp</s:assert>
+               <s:assert test="parent::tei:sense">usg[@type="hint"] must be directly inside of sense</s:assert>
                <s:assert test="@xml:lang">usg[@type="hint"] must have @xml:lang</s:assert>
             </s:rule>
          </pattern>
@@ -4394,8 +4394,6 @@ Suggested values include: 1] mainEntry; 2] wordFamily; 3] homonymicEntry; 4] rel
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">marker which identifies the typical use of a lexical unit in a particular discourse type or genre</a:documentation>
                <value>hint</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">marker which cannot be classified otherwise</a:documentation>
-               <value>pragmatics</value>
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Pragmatic information</a:documentation>
             </choice>
          </attribute>
          <empty/>

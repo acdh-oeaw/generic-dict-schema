@@ -1950,27 +1950,47 @@
 …
 </egXML>
                </div>
-            </div>          
-            
-            <div>
-               <head>Other types referring to grammatical information</head>
-               
-<!-- 
-               <div>
-                  <head xml:id="constraints">Constraints</head>
-                  <p>Tbd: other values considered were type="restriction" or type="distribution" </p>
-               </div>
-               -->
-               
-               <div>
-                  <head xml:id="pragmatics"><gi>gram</gi> vs. <gi>usg</gi></head>
-                  <p>While <gi>gram</gi> is used for standardized grammatical categories and morphosyntactic features 
-                     (such as part of speech, gender, number, tense, or syntactic subcategorization frames, <gi>usg</gi> with @type="hint" is 
-                     meant for prose-like communicative, pragmatic or contextual explanations.</p>
-                  <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:space="preserve">…
+                  
+                  <div>
+                     <head xml:id="constraints">Constraints</head>
+                     <p><note style="display: none;">checked</note>The element <tag>gram</tag> with <att>type</att>=<val>constraint</val> indicates a 
+                        grammatical restriction that blocks a word from appearing in normal inflections or 
+                        syntactic environments. It describes what a word cannot do or the only environment 
+                        in which it is allowed to occur. Common cases are polarity constraints (e.g. <mentioned>negative only</mentioned>), 
+                        inflectional constraints (e.g. <mentioned>singular only</mentioned>, <mentioned>no passive</mentioned>), or 
+                        syntactic constraints (e.g. <mentioned>predicative only</mentioned>).                       
+                     </p>
+                     <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:space="preserve">…
+   
+<form type="lemma">
+   <orth xml:lang="zu">-theni</orth>
+</form>
+
+…   
+
+<sense xml:id="CIEID.s_theni_001_0">
+   <gramGrp>
+      <gram type="constraint">in negative expressions only</gram>
+   </gramGrp>
+      
+   <cit type="translationEquivalent">
+      <form> <orth xml:lang="en">much</orth> </form>
+   </cit>
+   …
+</sense>
+…</egXML>
+<p rendition="#exampleSource">(Source: The Concise isiZulu-English Internet Dictionary)</p>
+                  </div>
+                  
+                  <div>
+                     <head xml:id="pragmatics"><tag>gram</tag> vs. <tag>usg</tag></head>
+                     <p>While <gi>gram</gi> is used for standardized grammatical categories and morphosyntactic features 
+                        (such as part of speech, gender, number, tense, or syntactic subcategorization frames, <gi>usg</gi> with @type="hint" is 
+                        meant for prose-like communicative, pragmatic or contextual explanations.</p>
+                     <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:space="preserve">…
    
 <sense xml:id="VDEA.s_abla_001_0">
-   <gramGrp><usg type="hint" xml:lang="en">used to respectfully address an older woman, such as e.g. teachers etc.</usg></gramGrp>
+   <usg type="hint" xml:lang="en">used to respectfully address an older woman, such as e.g. teachers etc.</usg>
    
    <cit type="translationEquivalent">
       <form><orth xml:lang="en">Miss</orth></form>
@@ -1984,8 +2004,10 @@
 
 …</egXML>
 <p rendition="#exampleSource">(Source: The VICAV Dictionary of Egyptian Arabic)</p>
-               </div>
-            </div>
+                  </div>
+
+               </div><!--END of sense-->          
+            
             
             <div>
                <head>Synopsis of <tag>gram</tag></head>
@@ -2040,7 +2062,7 @@
                      <cell style="border: 1px solid black">EgyDict</cell>
                   </row>
                   <row>
-                     <cell style="border: 1px solid black">constraint</cell>
+                     <cell style="border: 1px solid black"><ref target="#constraints">constraint</ref></cell>
                      <cell style="border: 1px solid black"></cell>
                      <cell style="border: 1px solid black"></cell>
                      <cell style="border: 1px solid black">✓</cell>
@@ -3248,21 +3270,23 @@
                         
                         <s:pattern>
                            <s:rule context="tei:gram[@type = 'pos']">
-                              <s:assert test=".=('absolutePronoun', 'adjective','adjectivePhrase','adverb','defArticle','collectiveNoun',
-                              'conjunction','demonstrativeParticle','discourseParticle','elative',
-                              'existential','fraction','genitiveParticle','indefArticle', 'indefinite', 'indefinitePronoun','interjection','interrogative',
-                              'interrogativeAdverb','interrogativePronoun','negationParticle','nomenVicis','nominalLinker','noun','nounPhrase',
+                              <s:assert test=".=('absolutePronoun','adjective','adjectivePhrase','adverb','adverbialPhrase','auxiliary','defArticle','collectiveNoun',
+                              'collectiveNoun','commonNoun','complexPreposition','conjunction','copula','demonstrative','demonstrativeParticle','demonstrativePronoun',
+                              'discourseParticle','elative',
+                              'existential','existentialMarker', 'fraction','genitiveMarker','indefArticle', 'indefinite', 'indefinitePronoun','instanceNoun','interjection','interrogative',
+                              'interrogativeAdverb','interrogativePronoun','modal','modalVerb','negation','negationParticle','nomenVicis','nominalLinker','noun','nounPhrase',
                               'numeral','ordinalNumber','particle','personalName',
-                              'personalPronoun','preposition','prepositionalPhrase', 'presentativeParticle', 'pronoun','pronounSuffix','properName',
-                              'properNoun','pseudoVerb','quantifier','reflexivePronoun','relativeParticle','relativePronoun','responseParticle','unitNoun','verb','verbalNoun'
+                              'personalPronoun','phrase','preposition','prepositionalPhrase','presentative', 'pronoun','pronounSuffix','properName',
+                              'properNoun','pseudoVerb','quantifier','reflexivePronoun','relativeParticle','relativePronoun','responseParticle','unitNoun',
+                              'verb','verbalNoun','verbPhrase','vocativeParticle'
                               )">Value of @pos is not valid.</s:assert>
                            </s:rule>
                         </s:pattern>
                         
                         <s:pattern>
                            <s:rule context="tei:gram[@type = 'msd']">
-                              <s:assert test=".=('adverbial','associative','conjunctive','copulative','instrumental','locative','vocative'
-                                 )">Value of @pos is not valid.</s:assert>
+                              <s:assert test=".=('activeParticiple','adverbial','associative','conjunctive','copulative','instrumental','locative','passiveParticiple','prefix','vocative'
+                                 )">Value of @msd is not valid.</s:assert>
                            </s:rule>
                         </s:pattern>
                         
@@ -3477,7 +3501,7 @@
                   <constraintSpec ident="usg-hint" scheme="schematron">
                      <constraint>
                        <s:rule context="tei:usg[@type = 'hint']">
-                          <s:assert test="parent::tei:gramGrp">usg[@type="hint"] must be inside of gramGrp</s:assert>
+                          <s:assert test="parent::tei:sense">usg[@type="hint"] must be directly inside of sense</s:assert>
                           <s:assert test="@xml:lang">usg[@type="hint"] must have @xml:lang</s:assert>
                        </s:rule>
                      </constraint>
@@ -3495,9 +3519,9 @@
                     
                   </constraintSpec>
                   
+                  <!-- extending gram/types of TEI Lex-0
                   <attList>
                      <attDef ident="type" mode="change" usage="req">
-                        <!-- extending gram/types of TEI Lex-0-->
                         <valList type="closed" mode="change">
                            <valItem ident="pragmatics" mode="add">
                               <desc>Pragmatic information</desc>
@@ -3508,6 +3532,7 @@
                         </valList>
                      </attDef>
                   </attList>
+                  -->
                </elementSpec>
                
                <!-- 1. Das Element prefixDef deklarieren bzw. einschließen -->
