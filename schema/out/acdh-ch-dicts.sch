@@ -294,5 +294,13 @@
         </sch:report>
       </sch:rule>
    </pattern>
+   <pattern xmlns="http://purl.oclc.org/dsdl/schematron" xmlns:tei="http://www.tei-c.org/ns/1.0" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xlink="http://www.w3.org/1999/xlink" id="acdh-ch-dicts-f-f-distinction-constraint-rule-55">
+      <s:rule xmlns:s="http://purl.oclc.org/dsdl/schematron" xmlns="http://www.tei-c.org/ns/1.0" context="tei:f[@name='who']">
+         <s:assert test="tei:string">the child of f who should be a string</s:assert>
+      </s:rule>
+      <s:rule xmlns:s="http://purl.oclc.org/dsdl/schematron" xmlns="http://www.tei-c.org/ns/1.0" context="tei:f[@name!='who']">
+         <s:assert test="tei:symbol">the child of f when or status should be a symbol</s:assert>
+      </s:rule>
+   </pattern>
    <sch:diagnostics/>
 </sch:schema>
