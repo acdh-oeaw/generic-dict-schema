@@ -1982,12 +1982,11 @@ element extent { <a class="link_ref" href="#TEI.att.global" title="att.global">a
  <span class="element">&lt;f <span class="attribute">name</span>="<span class="attributevalue">voice</span>"&gt;</span>active<span class="element">&lt;/f&gt;</span>
  <span class="element">&lt;f <span class="attribute">name</span>="<span class="attributevalue">tense</span>"&gt;</span>SimPre<span class="element">&lt;/f&gt;</span>
 <span class="element">&lt;/fs&gt;</span></div></td></tr><tr><td class="wovenodd-col1"><span xml:lang="en" lang="en" class="label">Schematron</span></td><td class="wovenodd-col2"><div class="pre">
+&lt;s:pattern&gt;
 &lt;s:rule context="tei:f[@name='who']"&gt;
-&lt;s:assert test="tei:string"&gt;the child of f who should be a string&lt;/s:assert&gt;
+ &lt;s:assert test="tei:symbol"&gt;the child of f when or status should be a symbol&lt;/s:assert&gt;
 &lt;/s:rule&gt;
-&lt;s:rule context="tei:f[@name!='who']"&gt;
-&lt;s:assert test="tei:symbol"&gt;the child of f when or status should be a symbol&lt;/s:assert&gt;
-&lt;/s:rule&gt;</div></td></tr><tr><td class="wovenodd-col1"><span xml:lang="en" lang="en" class="label">Content model</span></td><td class="wovenodd-col2"><pre id="index.xml-eg-d31e16680" class="pre_eg cdata">
+&lt;/s:pattern&gt;</div></td></tr><tr><td class="wovenodd-col1"><span xml:lang="en" lang="en" class="label">Content model</span></td><td class="wovenodd-col2"><pre id="index.xml-eg-d31e16680" class="pre_eg cdata">
 &lt;content&gt;
  &lt;alternate minOccurs="1" maxOccurs="1"&gt;
   &lt;textNode/&gt;
@@ -2253,11 +2252,12 @@ element glyph
 &lt;s:pattern&gt;
 &lt;s:rule context="tei:gram[@type = 'pos']"&gt;
  &lt;s:assert test=".=('absolutePronoun','adjective','adjectivePhrase','adverb','adverbialPhrase','auxiliary','defArticle','collectiveNoun', 
- 'collectiveNoun','commonNoun','complexPreposition','conjunction','copula','demonstrative','demonstrativeParticle','demonstrativePronoun', 
- 'discourseParticle','elative', 'existential','existentialMarker', 
- 'fraction','genitiveMarker','indefArticle', 'indefinite', 'indefinitePronoun','instanceNoun','interjection','interrogative', 
- 'interrogativeAdverb','interrogativePronoun','modal','modalVerb','negation','negationParticle','nomenVicis','nominalLinker','noun','nounPhrase', 
- 'numeral','ordinalNumber','particle','personalName', 'personalPronoun','phrase','preposition','prepositionalPhrase','presentative', 
+ 'collectiveNoun','commonNoun','complementizerParticle', 'complexPreposition','conjunction','copula','demonstrative','demonstrativeParticle','demonstrativePronoun', 
+ 'demonstrativePronounDistal','demonstrativePronounProximal','discourseParticle','elative', 
+ 'existential','existentialMarker', 'fractionalNumeral','genitiveMarker','genitiveParticle','indefArticle', 
+ 'indefinite', 'indefinitePronoun','instanceNoun','interjection','interrogative', 
+ 'interrogativeAdverb','interrogativePronoun','lightVerb','modal','modalVerb','negation','negationParticle','nomenVicis','nominalLinker','noun','nounPhrase', 
+ 'numeral','ordinalNumeral','particle','personalName', 'personalPronoun','phrase','preposition','prepositionalPhrase','presentative', 
  'pronoun','pronounSuffix','properName', 'properNoun','pseudoVerb','quantifier','reflexivePronoun','relativeParticle','relativePronoun','responseParticle','unitNoun', 
  'verb','verbalNoun','verbPhrase','vocativeParticle' )"&gt;Value of @pos is not valid.&lt;/s:assert&gt;
 &lt;/s:rule&gt;
@@ -5151,8 +5151,8 @@ element xr
 <span class="element">&lt;/div&gt;</span></div></td></tr></table></div></td></tr></table></div></td></tr><tr><td class="wovenodd-col1"><span xml:lang="en" lang="en" class="label">Schematron</span></td><td class="wovenodd-col2"><span>assert that @xml:lang is added to elements with object language</span><div class="pre">
 &lt;s:rule context="tei:orth"&gt;
 &lt;s:assert test="@xml:lang=('undefined', 'af', 'ar', 'ar-Latn', 'cop', 'de', 'en', 
- 'es', 'fa', 'fr', 'gr', 'it', 'la', 'nr', 'nso', 'ota', 'ra', 'ru', 
- 'sr', 'ss', 'sw', 'tn', 'tr', 'ts', 've', 'xh', 'zu')"&gt;orth with incorrect @xml:lang&lt;/s:assert&gt;
+ 'es', 'fa', 'fr', 'gr', 'gr-Latn', 'it','ku','la', 'nr', 'nso', 'ota', 
+ 'ra', 'ru', 'sr', 'ss', 'sw', 'tn', 'tr', 'ts', 've', 'xh', 'zu')"&gt;orth with incorrect @xml:lang&lt;/s:assert&gt;
 &lt;/s:rule&gt;
 &lt;s:rule context="tei:entry"&gt;
 &lt;s:assert test="@xml:lang=('ar-acm-x-shawi-vicav', 'ar-acm-x-baghdad-vicav', 'ar-aeb-x-tunis-vicav', 
@@ -5647,6 +5647,6 @@ teidata.xTruthValue = xsd:boolean | ( "unknown" | "inapplicable" )<a href="#inde
 teidata.xmlName = xsd:NCName<a href="#index.xml-eg-d31e63768" class="anchorlink">⚓</a></pre></td></tr><tr><td class="wovenodd-col1"><span xml:lang="en" lang="en" class="label">Note</span></td><td class="wovenodd-col2"><p>The rules defining an XML name form a part of the XML Specification.</p></td></tr></table></div></div></div></section></div><!--TEI back--><div class="tei_back"><p>_____________________________________________________</p><p><a class="link_ref" href="https://oeaw.ac.at/en/oeaw/imprint">Imprint</a></p></div><div class="stdfooter autogenerated"><div class="footer"><!--standard links to project, institution etc--><a class="plain" href="/">Home</a> </div><address>Charly Mörth, Daniel Schopper and Stephan Procházka. Date: 2026<br/><!--
  Generated from index.xml using XSLT stylesheets version 7.59.0
 		 based on http://www.tei-c.org/Stylesheets/
-		 on 2026-12-01T11:20:37Z.
+		 on 2026-12-04T10:46:39Z.
 		 SAXON HE 12.3.
 		   --></address></div></body></html>

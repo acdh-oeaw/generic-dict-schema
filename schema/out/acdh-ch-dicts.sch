@@ -54,7 +54,7 @@
    </pattern>
    <pattern xmlns="http://purl.oclc.org/dsdl/schematron" xmlns:tei="http://www.tei-c.org/ns/1.0" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xlink="http://www.w3.org/1999/xlink" id="acdh-ch-dicts-att.global-xml-lang-on-object-lang-elts-constraint-rule-9">
       <s:rule xmlns:s="http://purl.oclc.org/dsdl/schematron" xmlns="http://www.tei-c.org/ns/1.0" context="tei:orth">
-         <s:assert test="@xml:lang=('undefined', 'af', 'ar', 'ar-Latn', 'cop', 'de', 'en', 'es', 'fa', 'fr', 'gr', 'it', 'la', 'nr', 'nso', 'ota', 'ra', 'ru', 'sr', 'ss', 'sw', 'tn', 'tr', 'ts', 've', 'xh', 'zu')">orth with incorrect @xml:lang</s:assert>
+         <s:assert test="@xml:lang=('undefined', 'af', 'ar', 'ar-Latn', 'cop', 'de', 'en', 'es', 'fa', 'fr', 'gr', 'gr-Latn', 'it','ku','la', 'nr', 'nso', 'ota', 'ra', 'ru', 'sr', 'ss', 'sw', 'tn', 'tr', 'ts', 've', 'xh', 'zu')">orth with incorrect @xml:lang</s:assert>
       </s:rule>
       <s:rule xmlns:s="http://purl.oclc.org/dsdl/schematron" xmlns="http://www.tei-c.org/ns/1.0" context="tei:entry">
          <s:assert test="@xml:lang=('ar-acm-x-shawi-vicav', 'ar-acm-x-baghdad-vicav', 'ar-aeb-x-tunis-vicav', 'ar-arz-x-cairo-vicav', 'ar-apc-x-damascus-vicav', 'ar-Latn', 'zu')">entry needs to have a correct @xml:lang</s:assert>
@@ -183,7 +183,7 @@
    </s:pattern>
    <s:pattern xmlns:s="http://purl.oclc.org/dsdl/schematron" xmlns="http://www.tei-c.org/ns/1.0" xmlns:tei="http://www.tei-c.org/ns/1.0" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xlink="http://www.w3.org/1999/xlink">
       <s:rule context="tei:gram[@type = 'pos']">
-         <s:assert test=".=('absolutePronoun','adjective','adjectivePhrase','adverb','adverbialPhrase','auxiliary','defArticle','collectiveNoun',                               'collectiveNoun','commonNoun','complexPreposition','conjunction','copula','demonstrative','demonstrativeParticle','demonstrativePronoun',                               'discourseParticle','elative',                               'existential','existentialMarker', 'fraction','genitiveMarker','indefArticle', 'indefinite', 'indefinitePronoun','instanceNoun','interjection','interrogative',                               'interrogativeAdverb','interrogativePronoun','modal','modalVerb','negation','negationParticle','nomenVicis','nominalLinker','noun','nounPhrase',                               'numeral','ordinalNumber','particle','personalName',                               'personalPronoun','phrase','preposition','prepositionalPhrase','presentative', 'pronoun','pronounSuffix','properName',                               'properNoun','pseudoVerb','quantifier','reflexivePronoun','relativeParticle','relativePronoun','responseParticle','unitNoun',                               'verb','verbalNoun','verbPhrase','vocativeParticle'                               )">Value of @pos is not valid.</s:assert>
+         <s:assert test=".=('absolutePronoun','adjective','adjectivePhrase','adverb','adverbialPhrase','auxiliary','defArticle','collectiveNoun',                                  'collectiveNoun','commonNoun','complementizerParticle', 'complexPreposition','conjunction','copula','demonstrative','demonstrativeParticle','demonstrativePronoun',                                  'demonstrativePronounDistal','demonstrativePronounProximal','discourseParticle','elative',                                  'existential','existentialMarker', 'fractionalNumeral','genitiveMarker','genitiveParticle','indefArticle', 'indefinite', 'indefinitePronoun','instanceNoun','interjection','interrogative',                               'interrogativeAdverb','interrogativePronoun','lightVerb','modal','modalVerb','negation','negationParticle','nomenVicis','nominalLinker','noun','nounPhrase',                               'numeral','ordinalNumeral','particle','personalName',                               'personalPronoun','phrase','preposition','prepositionalPhrase','presentative', 'pronoun','pronounSuffix','properName',                               'properNoun','pseudoVerb','quantifier','reflexivePronoun','relativeParticle','relativePronoun','responseParticle','unitNoun',                               'verb','verbalNoun','verbPhrase','vocativeParticle'                               )">Value of @pos is not valid.</s:assert>
       </s:rule>
    </s:pattern>
    <s:pattern xmlns:s="http://purl.oclc.org/dsdl/schematron" xmlns="http://www.tei-c.org/ns/1.0" xmlns:tei="http://www.tei-c.org/ns/1.0" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xlink="http://www.w3.org/1999/xlink">
@@ -294,13 +294,10 @@
         </sch:report>
       </sch:rule>
    </pattern>
-   <pattern xmlns="http://purl.oclc.org/dsdl/schematron" xmlns:tei="http://www.tei-c.org/ns/1.0" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xlink="http://www.w3.org/1999/xlink" id="acdh-ch-dicts-f-f-distinction-constraint-rule-55">
-      <s:rule xmlns:s="http://purl.oclc.org/dsdl/schematron" xmlns="http://www.tei-c.org/ns/1.0" context="tei:f[@name='who']">
-         <s:assert test="tei:string">the child of f who should be a string</s:assert>
-      </s:rule>
-      <s:rule xmlns:s="http://purl.oclc.org/dsdl/schematron" xmlns="http://www.tei-c.org/ns/1.0" context="tei:f[@name!='who']">
+   <s:pattern xmlns:s="http://purl.oclc.org/dsdl/schematron" xmlns="http://www.tei-c.org/ns/1.0" xmlns:tei="http://www.tei-c.org/ns/1.0" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xlink="http://www.w3.org/1999/xlink">
+      <s:rule context="tei:f[@name='who']">
          <s:assert test="tei:symbol">the child of f when or status should be a symbol</s:assert>
       </s:rule>
-   </pattern>
+   </s:pattern>
    <sch:diagnostics/>
 </sch:schema>
