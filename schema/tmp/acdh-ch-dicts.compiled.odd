@@ -1950,27 +1950,47 @@
 …
 </egXML>
                </div>
-            </div>          
-            
-            <div>
-               <head>Other types referring to grammatical information</head>
-               
-<!-- 
-               <div>
-                  <head xml:id="constraints">Constraints</head>
-                  <p>Tbd: other values considered were type="restriction" or type="distribution" </p>
-               </div>
-               -->
-               
-               <div>
-                  <head xml:id="pragmatics"><gi>gram</gi> vs. <gi>usg</gi></head>
-                  <p>While <gi>gram</gi> is used for standardized grammatical categories and morphosyntactic features 
-                     (such as part of speech, gender, number, tense, or syntactic subcategorization frames, <gi>usg</gi> with @type="hint" is 
-                     meant for prose-like communicative, pragmatic or contextual explanations.</p>
-                  <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:space="preserve">…
+                  
+                  <div>
+                     <head xml:id="constraints">Constraints</head>
+                     <p><note style="display: none;">checked</note>The element <tag>gram</tag> with <att>type</att>=<val>constraint</val> indicates a 
+                        grammatical restriction that blocks a word from appearing in normal inflections or 
+                        syntactic environments. It describes what a word cannot do or the only environment 
+                        in which it is allowed to occur. Common cases are polarity constraints (e.g. <mentioned>negative only</mentioned>), 
+                        inflectional constraints (e.g. <mentioned>singular only</mentioned>, <mentioned>no passive</mentioned>), or 
+                        syntactic constraints (e.g. <mentioned>predicative only</mentioned>).                       
+                     </p>
+                     <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:space="preserve">…
+   
+<form type="lemma">
+   <orth xml:lang="zu">-theni</orth>
+</form>
+
+…   
+
+<sense xml:id="CIEID.s_theni_001_0">
+   <gramGrp>
+      <gram type="constraint">in negative expressions only</gram>
+   </gramGrp>
+      
+   <cit type="translationEquivalent">
+      <form> <orth xml:lang="en">much</orth> </form>
+   </cit>
+   …
+</sense>
+…</egXML>
+<p rendition="#exampleSource">(Source: The Concise isiZulu-English Internet Dictionary)</p>
+                  </div>
+                  
+                  <div>
+                     <head xml:id="pragmatics"><tag>gram</tag> vs. <tag>usg</tag></head>
+                     <p>While <gi>gram</gi> is used for standardized grammatical categories and morphosyntactic features 
+                        (such as part of speech, gender, number, tense, or syntactic subcategorization frames, <gi>usg</gi> with @type="hint" is 
+                        meant for prose-like communicative, pragmatic or contextual explanations.</p>
+                     <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:space="preserve">…
    
 <sense xml:id="VDEA.s_abla_001_0">
-   <gramGrp><usg type="hint" xml:lang="en">used to respectfully address an older woman, such as e.g. teachers etc.</usg></gramGrp>
+   <usg type="hint" xml:lang="en">used to respectfully address an older woman, such as e.g. teachers etc.</usg>
    
    <cit type="translationEquivalent">
       <form><orth xml:lang="en">Miss</orth></form>
@@ -1984,8 +2004,10 @@
 
 …</egXML>
 <p rendition="#exampleSource">(Source: The VICAV Dictionary of Egyptian Arabic)</p>
-               </div>
-            </div>
+                  </div>
+
+               </div><!--END of sense-->          
+            
             
             <div>
                <head>Synopsis of <tag>gram</tag></head>
@@ -2040,7 +2062,7 @@
                      <cell style="border: 1px solid black">EgyDict</cell>
                   </row>
                   <row>
-                     <cell style="border: 1px solid black">constraint</cell>
+                     <cell style="border: 1px solid black"><ref target="#constraints">constraint</ref></cell>
                      <cell style="border: 1px solid black"/>
                      <cell style="border: 1px solid black"/>
                      <cell style="border: 1px solid black">✓</cell>
@@ -5418,7 +5440,7 @@ sub-classification for the element additional to that provided by its
                      <constraint>
                         
                         <s:rule context="tei:orth">
-                           <s:assert test="@xml:lang=('undefined', 'af', 'ar', 'ar-Latn', 'cop', 'de', 'en', 'es', 'fa', 'fr', 'gr', 'it', 'la', 'nr', 'nso', 'ota', 'ra', 'ru', 'sr', 'ss', 'sw', 'tn', 'tr', 'ts', 've', 'xh', 'zu')">orth with incorrect @xml:lang</s:assert>
+                           <s:assert test="@xml:lang=('undefined', 'af', 'ar', 'ar-Latn', 'cop', 'de', 'en', 'es', 'fa', 'fr', 'gr', 'gr-Latn', 'it','ku','la', 'nr', 'nso', 'ota', 'ra', 'ru', 'sr', 'ss', 'sw', 'tn', 'tr', 'ts', 've', 'xh', 'zu')">orth with incorrect @xml:lang</s:assert>
                         </s:rule>
                         <s:rule context="tei:entry">
                            <s:assert test="@xml:lang=('ar-acm-x-shawi-vicav', 'ar-acm-x-baghdad-vicav', 'ar-aeb-x-tunis-vicav', 'ar-arz-x-cairo-vicav', 'ar-apc-x-damascus-vicav', 'ar-Latn', 'zu')">entry needs to have a correct @xml:lang</s:assert>
@@ -11387,13 +11409,13 @@ list of values. Typical values might be <mentioned>IPA</mentioned>,
                         
                         <s:pattern>
                            <s:rule context="tei:gram[@type = 'pos']">
-                              <s:assert test=".=('absolutePronoun', 'adjective','adjectivePhrase','adverb','defArticle','collectiveNoun',                               'conjunction','demonstrativeParticle','discourseParticle','elative',                               'existential','fraction','genitiveParticle','indefArticle', 'indefinite', 'indefinitePronoun','interjection','interrogative',                               'interrogativeAdverb','interrogativePronoun','negationParticle','nomenVicis','nominalLinker','noun','nounPhrase',                               'numeral','ordinalNumber','particle','personalName',                               'personalPronoun','preposition','prepositionalPhrase', 'presentativeParticle', 'pronoun','pronounSuffix','properName',                               'properNoun','pseudoVerb','quantifier','reflexivePronoun','relativeParticle','relativePronoun','responseParticle','unitNoun','verb','verbalNoun'                               )">Value of @pos is not valid.</s:assert>
+                              <s:assert test=".=('absolutePronoun','adjective','adjectivePhrase','adverb','adverbialPhrase','auxiliary','defArticle','collectiveNoun',                                  'collectiveNoun','commonNoun','complementizerParticle', 'complexPreposition','conjunction','copula','demonstrative','demonstrativeParticle','demonstrativePronoun',                                  'demonstrativePronounDistal','demonstrativePronounProximal','discourseParticle','elative',                                  'existential','existentialMarker', 'fractionalNumeral','genitiveMarker','genitiveParticle','indefArticle', 'indefinite', 'indefinitePronoun','instanceNoun','interjection','interrogative',                               'interrogativeAdverb','interrogativePronoun','lightVerb','modal','modalVerb','negation','negationParticle','nomenVicis','nominalLinker','noun','nounPhrase',                               'numeral','ordinalNumeral','particle','personalName',                               'personalPronoun','phrase','preposition','prepositionalPhrase','presentative', 'pronoun','pronounSuffix','properName',                               'properNoun','pseudoVerb','quantifier','reflexivePronoun','relativeParticle','relativePronoun','responseParticle','unitNoun',                               'verb','verbalNoun','verbPhrase','vocativeParticle'                               )">Value of @pos is not valid.</s:assert>
                            </s:rule>
                         </s:pattern>
                         
                         <s:pattern>
                            <s:rule context="tei:gram[@type = 'msd']">
-                              <s:assert test=".=('adverbial','associative','conjunctive','copulative','instrumental','locative','vocative'                                  )">Value of @pos is not valid.</s:assert>
+                              <s:assert test=".=('activeParticiple','adverbial','associative','conjunctive','copulative','instrumental','locative','passiveParticiple','prefix','vocative'                                  )">Value of @msd is not valid.</s:assert>
                            </s:rule>
                         </s:pattern>
                         
@@ -11779,7 +11801,7 @@ list of values. Typical values might be <mentioned>IPA</mentioned>,
   </listRef></elementSpec><elementSpec rend="change" module="dictionaries" xml:id="gi-usg" ident="usg"><gloss xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2005-01-14" xml:lang="en">usage</gloss><gloss xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2008-10-02" xml:lang="fr">usage</gloss><gloss xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2007-12-20" xml:lang="ko">용법</gloss><gloss xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2007-05-02" xml:lang="zh-TW">字詞使用資訊</gloss><gloss xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2007-05-04" xml:lang="es">uso</gloss><gloss xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2007-01-21" xml:lang="it">uso</gloss><desc xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2005-01-14" xml:lang="en">contains usage information in a dictionary entry.</desc><desc xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2009-05-27" xml:lang="fr">contient, dans une entrée de dictionnaire, les informations sur son usage.</desc><desc xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2007-12-20" xml:lang="ko">사전 표제 항목에 용법 정보를 포함한다.</desc><desc xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2007-05-02" xml:lang="zh-TW">包含辭條中的使用資訊。</desc><desc xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2008-04-05" xml:lang="ja">辞書項目中にある用例情報を示す。</desc><desc xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2007-05-04" xml:lang="es">contiene la información sobre el uso en la entrada de un diccionario.</desc><desc xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" versionDate="2007-01-21" xml:lang="it">in una voce di dizionario, contiene informazioni sull'uso.</desc><classes><memberOf key="model.sensePart"/><memberOf key="att.global"/><memberOf key="att.lexicographic"/><memberOf key="att.typed"/><memberOf key="model.entryPart.top"/><memberOf key="model.lexicalRefinement"/></classes><content><alternate minOccurs="1" maxOccurs="1"><elementRef key="name" minOccurs="0" maxOccurs="unbounded"/><macroRef key="macro.lexicalParaContent"/></alternate></content><constraintSpec ident="usg-hint" scheme="schematron">
                      <constraint>
                        <s:rule context="tei:usg[@type = 'hint']">
-                          <s:assert test="parent::tei:gramGrp">usg[@type="hint"] must be inside of gramGrp</s:assert>
+                          <s:assert test="parent::tei:sense">usg[@type="hint"] must be directly inside of sense</s:assert>
                           <s:assert test="@xml:lang">usg[@type="hint"] must have @xml:lang</s:assert>
                        </s:rule>
                      </constraint>
@@ -11792,43 +11814,51 @@ list of values. Typical values might be <mentioned>IPA</mentioned>,
                         </s:rule>
                      </constraint>
                     
-                  </constraintSpec><attList><attDef ident="type" mode="replace" rend="replace" usage="req"><valList type="closed" mode="change"><valItem xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" ident="temporal">
+                  </constraintSpec><attList><attDef xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" ident="type" mode="replace" usage="req">
+                    <valList type="closed" mode="change">
+                        <valItem ident="temporal">
                             <desc>marker which identifies the use of a given lexical unit on a scale
                                 from old to new</desc>
-                        </valItem><valItem xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" ident="geographic">
+                        </valItem>
+                        <valItem ident="geographic">
                             <desc>marker which identifies the place or region where a lexical unit
                                 is mainly used</desc>
-                        </valItem><valItem xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" ident="socioCultural">
+                        </valItem>
+                        <valItem ident="socioCultural">
                             <desc>marker which identifies the use of a given lexical unit by
                                 particular social groups and/or in certain types of communicative
                                 situations depending on their level of formality</desc>
-                        </valItem><valItem xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" ident="domain">
+                        </valItem>
+                        <valItem ident="domain">
                             <desc>marker which identifies the specialized field of knowledge in
                                 which a lexical unit is mainly used</desc>
-                        </valItem><valItem xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" ident="frequency">
+                        </valItem>
+                        <valItem ident="frequency">
                             <desc>marker which identifies the relative rate of occurrence of a
                                 lexical unit in a given textual context</desc>
-                        </valItem><valItem xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" ident="attitude">
+                        </valItem>
+                        <valItem ident="attitude">
                             <desc>marker which identifies the speaker’s subjective point of view,
                                 positive or negative, regarding the object referred to by a given
                                 lexical unit</desc>
-                        </valItem><valItem xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" ident="normativity">
+                        </valItem>
+                        <valItem ident="normativity">
                             <desc> marker which identifies the use of a given lexical unit which is
                                 in some aspect considered to be non-standard or incorrect </desc>
-                        </valItem><valItem xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" ident="meaningType">
+                        </valItem>
+                        <valItem ident="meaningType">
                             <desc>marker which identifies a semantic extension of the sense of a
                                 given lexical unit</desc>
-                        </valItem><valItem xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" ident="textType">
+                        </valItem>
+                        <valItem ident="textType">
                             <desc>marker which identifies the typical use of a lexical unit in a
                                 particular discourse type or genre</desc>
-                        </valItem><valItem xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude" ident="hint">
+                        </valItem>
+                        <valItem ident="hint">
                             <desc>marker which cannot be classified otherwise</desc>
-                        </valItem><valItem ident="pragmatics" mode="add">
-                              <desc>Pragmatic information</desc>
-                              <remarks>
-                                 <p/>
-                              </remarks>
-                           </valItem></valList></attDef></attList><exemplum xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude">
+                        </valItem>
+                    </valList>
+                </attDef></attList><exemplum xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:teix="http://www.tei-c.org/ns/Examples" xmlns:xi="http://www.w3.org/2001/XInclude">
                 <egXML xmlns="http://www.tei-c.org/ns/Examples">
                     <form>
                         <form>
@@ -16484,11 +16514,11 @@ rasgo.</desc>
   is, the association of a name with a value of any of several different types.</desc><desc versionDate="2007-12-20" xml:lang="ko"><term>feature value specification</term>, 즉, 이름과 몇 가지 다른 유형의 값을 연결시킨다.</desc><desc versionDate="2007-05-02" xml:lang="zh-TW">表示一個<term>功能值細節</term>，即一項名稱與任一種不同類型值之間的關連。</desc><desc versionDate="2008-04-05" xml:lang="ja">素性値定義を示す。すなわち、素性名とその様々な値を示す。</desc><desc versionDate="2007-06-12" xml:lang="fr">représente une <term>spécification
       trait-valeur</term>, c'est-à-dire l'association d'un nom avec une valeur d’un type quelconque
       parmi plusieurs.</desc><desc versionDate="2007-05-04" xml:lang="es">representa una <term>feature value specification (especificación de valor de rasgo)</term>, es decir, la asociación de un nombre con un valor de cualquier de los diferentes tipos.</desc><desc versionDate="2007-01-21" xml:lang="it">rappresenta una <term>feature value specification</term>, cioè l'associazione di un nome con il valore di uno qualsiasi di diversi tratti.</desc><classes><memberOf key="att.global"/><memberOf key="att.datcat"/></classes><content><alternate minOccurs="1" maxOccurs="1"><textNode/><classRef key="model.featureVal"/></alternate></content><constraintSpec ident="f-distinction" scheme="schematron">
-                     <constraint>                        
+                     <constraint>
                         <s:rule context="tei:f[@name='who']">
-                           <s:assert test="tei:string">the child of f who should be a string</s:assert>
+                           <s:assert test="tei:string">the child of f should be a string</s:assert>
                         </s:rule>
-                        <s:rule context="tei:f[@name!='who']">
+                        <s:rule context="tei:f[@name!='when'] | tei:f[@name!='status']">
                            <s:assert test="tei:symbol">the child of f when or status should be a symbol</s:assert>
                         </s:rule>
                      </constraint>
