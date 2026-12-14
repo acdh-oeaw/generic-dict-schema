@@ -2996,6 +2996,23 @@
                         </s:rule>
                      </constraint>
                   </constraintSpec>
+                  
+                  <constraintSpec ident="vocabCheck" scheme="schematron">
+                      <constraint>
+                         <s:rule context="tei:gram[@type=('msd','pos')]">
+                            <s:let name="gramType" value="@type"/>                            
+                            <s:let name="vicavVocabFile" value="'../../../vicav-library/vicav_vocabs/vocabs.xml'"/>                                                             
+                            <s:let name="vicavVocabFileData" value="doc($vicavVocabFile)"/>
+                            <s:let name="category" value="$vicavVocabFileData//tei:taxonomy[@xml:id=$gramType]/tei:category"/>
+                            <s:let name="categoryTerms" value="$category/tei:catDesc/tei:term"/> 
+                            <s:let name="vicavVocabFileData"
+                               value="if (doc-available($vicavVocabFile)) then doc($vicavVocabFile) else ()"/>
+                            <s:assert test="normalize-space(.) = $categoryTerms">
+                               Invalid value "<s:value-of select='.'/>" for gram/@type="<s:value-of select='$gramType'/>"                                
+                            </s:assert>                            
+                         </s:rule>
+                      </constraint>
+                   </constraintSpec>
                </elementSpec>
                
                <elementSpec ident="lbl" mode="change">
@@ -3169,7 +3186,7 @@
                      <constraint>
                         <s:pattern>
                            <s:rule context="tei:f[@name='who']">
-                              <s:assert test="tei:symbol">the child of f should be a symbol</s:assert>
+                              <s:assert test="tei:string">the child of f should be a string</s:assert>
                             </s:rule>
                         </s:pattern>
                      </constraint>
