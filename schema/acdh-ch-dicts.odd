@@ -2999,7 +2999,7 @@
                   
                   <constraintSpec ident="vocabCheck" scheme="schematron">
                       <constraint>
-                         <s:rule context="tei:gram[@type=('msd','pos')]">
+                         <s:rule context="tei:gram[@type=('msd','pos','gender')]">
                             <s:let name="gramType" value="@type"/>                            
                             <s:let name="vicavVocabFile" value="'../../../vicav-library/vicav_vocabs/vocabs.xml'"/>                                                             
                             <s:let name="vicavVocabFileData" value="doc($vicavVocabFile)"/>
@@ -3184,11 +3184,20 @@
                <elementSpec ident="f" mode="change" module="iso-fs">
                   <constraintSpec ident="f-distinction" scheme="schematron">
                      <constraint>
+<<<<<<< HEAD
                         <s:pattern>
                            <s:rule context="tei:f[@name='who']">
                               <s:assert test="tei:string">the child of f should be a string</s:assert>
                             </s:rule>
                         </s:pattern>
+=======
+                        <s:rule context="tei:f[@name='who']">
+                           <s:assert test="tei:string">the child of f should be a string</s:assert>
+                        </s:rule>
+                        <s:rule context="tei:f[@name!='when'] | tei:f[@name!='status']">
+                           <s:assert test="tei:symbol">the child of f when or status should be a symbol</s:assert>
+                        </s:rule>
+>>>>>>> aeedb689d2964854ac41564dcf907bf7d4dba50e
                      </constraint>
                   </constraintSpec>
                </elementSpec>
